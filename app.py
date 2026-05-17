@@ -983,50 +983,50 @@ def main() -> None:
     st.title("CrimeLens")
     st.caption("Upload complaint data, set location scope, geocode with Nominatim/Google, and inspect incident density.")
 
-    col_h, col_pop = st.columns([0.95, 0.05])
-    with col_h:
-        st.subheader("📂 Data Upload")
-    with col_pop:
-        with st.popover("ℹ️"):
-            st.markdown("**How to use this app:**")
-            st.markdown("1. **Upload** an `.xlsx` file with your incident data.")
-            st.markdown("2. **Required columns:** `Complainent Address` and `Class of Incident`. Add `Date` if you want time-based filtering.")
-            st.markdown("3. **AI classification:** Complaint descriptions are automatically classified into incident categories using AI.")
-            st.markdown("4. **Geocode:** Set district/state/country and click *Geocode missing addresses* to resolve coordinates with cache support.")
-            st.markdown("5. **Area search:** Use the *🔎 Search by area* panel in each map view to center the map on a neighborhood or landmark.")
-            st.markdown("6. **Map views:** Click *✨ Add New Map View* to compare different filters or areas side-by-side.")
-            st.markdown("7. **Filters & legend:** Open the *⚙️ Filter & Legend* panel to show/hide categories and enable class labels.")
-            st.markdown("8. **Visuals:** The map shows category icons and a heatmap overlay, with layer controls to toggle them.")
-            st.markdown("9. **Reset:** Use *Reset session result* to clear geocoding and start fresh without re-uploading.")
-            st.markdown("10. **Inspect data:** Expand unresolved addresses and scroll down to view the full geocoded data table.")
+    with st.expander("📂 Data Upload", expanded=True):
+        col_h, col_pop = st.columns([0.95, 0.05])
+        with col_h:
+            st.markdown("### Upload your incident dataset")
+        with col_pop:
+            with st.popover("ℹ️"):
+                st.markdown("**How to use this app:**")
+                st.markdown("1. **Upload** an `.xlsx` file with your incident data.")
+                st.markdown("2. **Required columns:** `Complainent Address` and `Class of Incident`. Add `Date` if you want time-based filtering.")
+                st.markdown("3. **AI classification:** Complaint descriptions are automatically classified into incident categories using AI.")
+                st.markdown("4. **Geocode:** Set district/state/country and click *Geocode missing addresses* to resolve coordinates with cache support.")
+                st.markdown("5. **Area search:** Use the *🔎 Search by area* panel in each map view to center the map on a neighborhood or landmark.")
+                st.markdown("6. **Map views:** Click *✨ Add New Map View* to compare different filters or areas side-by-side.")
+                st.markdown("7. **Filters & legend:** Open the *⚙️ Filter & Legend* panel to show/hide categories and enable class labels.")
+                st.markdown("8. **Visuals:** The map shows category icons and a heatmap overlay, with layer controls to toggle them.")
+                st.markdown("9. **Reset:** Use *Reset session result* to clear geocoding and start fresh without re-uploading.")
+                st.markdown("10. **Inspect data:** Expand unresolved addresses and scroll down to view the full geocoded data table.")
 
-    col_upload, col_sample = st.columns([3, 1])
-    with col_upload:
-        uploaded_file = st.file_uploader("Upload complaint Excel file", type=["xlsx"])
-    with col_sample:
-        sample_columns = [
-            "Sr.No",
-            "Date of Submission",
-            "Class of Incident",
-            "Complainent Address",
-            "Complaint Description",
-        ]
-        sample_df = pd.DataFrame(columns=sample_columns)
-        buf = io.BytesIO()
-        sample_df.to_excel(buf, index=False)
-        buf.seek(0)
-        st.markdown("<br>", unsafe_allow_html=True)
-        st.download_button(
-            label="⬇️ Download Sample Format",
-            data=buf,
-            file_name="crimelens_sample.xlsx",
-            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            width="stretch",
-            help="Download a blank Excel template with all required columns."
-        )
+        col_upload, col_sample = st.columns([3, 1])
+        with col_upload:
+            uploaded_file = st.file_uploader("Upload complaint Excel file", type=["xlsx"])
+        with col_sample:
+            sample_columns = [
+                "Sr.No",
+                "Date of Submission",
+                "Class of Incident",
+                "Complainent Address",
+                "Complaint Description",
+            ]
+            sample_df = pd.DataFrame(columns=sample_columns)
+            buf = io.BytesIO()
+            sample_df.to_excel(buf, index=False)
+            buf.seek(0)
+            st.markdown("<br>", unsafe_allow_html=True)
+            st.download_button(
+                label="⬇️ Download Sample Format",
+                data=buf,
+                file_name="crimelens_sample.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                width="stretch",
+                help="Download a blank Excel template with all required columns."
+            )
 
-    with st.container(border=True):
-        st.subheader("⚙️ Configuration & Actions")
+    with st.expander("⚙️ Configuration & Actions", expanded=True):
         col1, col2 = st.columns(2)
         with col1:
             district = st.text_input("District", value="Karnal")
@@ -1201,9 +1201,70 @@ def main() -> None:
                 except:
                     pass
 
-    with st.sidebar:
-        st.markdown("## 🧠 CrimeLens AI Hub")
-        
+
+
+    if "map_view_ids" not in st.session_state:
+        st.session_state["map_view_ids"] = [1]
+    if "next_view_id" not in st.session_state:
+        st.session_state["next_view_id"] = 2
+
+    st.markdown("<br>", unsafe_allow_html=True)
+    col1, col2, col3 = st.columns([1, 2, 1])
+    with col2:
+        if st.button("✨ Add New Map View", type="primary", width="stretch"):
+            st.session_state["map_view_ids"].append(st.session_state["next_view_id"])
+            st.session_state["next_view_id"] += 1
+            st.rerun()
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    view_ids = st.session_state["map_view_ids"]
+    
+    i = 0
+    while i < len(view_ids):
+        # If there's only 1 view remaining, render it full-width
+        if i == len(view_ids) - 1:
+            render_map_view(
+                view_ids[i],
+                result_df,
+                available_classes,
+                map_style,
+                datetime_cols,
+                district,
+                state,
+                country,
+                google_api_key,
+            )
+            i += 1
+        else:
+            cols = st.columns(2)
+            with cols[0]:
+                render_map_view(
+                    view_ids[i],
+                    result_df,
+                    available_classes,
+                    map_style,
+                    datetime_cols,
+                    district,
+                    state,
+                    country,
+                    google_api_key,
+                )
+            with cols[1]:
+                render_map_view(
+                    view_ids[i+1],
+                    result_df,
+                    available_classes,
+                    map_style,
+                    datetime_cols,
+                    district,
+                    state,
+                    country,
+                    google_api_key,
+                )
+            i += 2
+
+    st.markdown("<br>", unsafe_allow_html=True)
+    with st.expander("🧠 CrimeLens AI Hub", expanded=True):
         tab_summary, tab_report, tab_qa = st.tabs([
             "📊 Summary", 
             "📋 Report", 
@@ -1301,75 +1362,15 @@ def main() -> None:
                     st.markdown("---")
                     st.markdown(st.session_state["qa_answer"])
 
-    if "map_view_ids" not in st.session_state:
-        st.session_state["map_view_ids"] = [1]
-    if "next_view_id" not in st.session_state:
-        st.session_state["next_view_id"] = 2
-
-    st.markdown("<br>", unsafe_allow_html=True)
-    col1, col2, col3 = st.columns([1, 2, 1])
-    with col2:
-        if st.button("✨ Add New Map View", type="primary", width="stretch"):
-            st.session_state["map_view_ids"].append(st.session_state["next_view_id"])
-            st.session_state["next_view_id"] += 1
-            st.rerun()
-    st.markdown("<br>", unsafe_allow_html=True)
-
-    view_ids = st.session_state["map_view_ids"]
-    
-    i = 0
-    while i < len(view_ids):
-        # If there's only 1 view remaining, render it full-width
-        if i == len(view_ids) - 1:
-            render_map_view(
-                view_ids[i],
-                result_df,
-                available_classes,
-                map_style,
-                datetime_cols,
-                district,
-                state,
-                country,
-                google_api_key,
-            )
-            i += 1
-        else:
-            cols = st.columns(2)
-            with cols[0]:
-                render_map_view(
-                    view_ids[i],
-                    result_df,
-                    available_classes,
-                    map_style,
-                    datetime_cols,
-                    district,
-                    state,
-                    country,
-                    google_api_key,
-                )
-            with cols[1]:
-                render_map_view(
-                    view_ids[i+1],
-                    result_df,
-                    available_classes,
-                    map_style,
-                    datetime_cols,
-                    district,
-                    state,
-                    country,
-                    google_api_key,
-                )
-            i += 2
-
     unresolved = result_df[result_df["latitude"].isna() | result_df["longitude"].isna()]
     diagnostics = st.session_state.get("geocode_diagnostics", {})
     if diagnostics:
-        st.markdown("### Geocode quality summary")
-        diag_cols = st.columns(4)
-        diag_cols[0].metric("Unique addresses", diagnostics.get("total_unique", 0))
-        diag_cols[1].metric("Resolved pass 1", diagnostics.get("resolved_pass_1", 0))
-        diag_cols[2].metric("Resolved fallback", diagnostics.get("resolved_fallback", 0))
-        diag_cols[3].metric("Unresolved", diagnostics.get("unresolved", 0))
+        with st.expander("📊 Geocode Quality Summary", expanded=True):
+            diag_cols = st.columns(4)
+            diag_cols[0].metric("Unique addresses", diagnostics.get("total_unique", 0))
+            diag_cols[1].metric("Resolved pass 1", diagnostics.get("resolved_pass_1", 0))
+            diag_cols[2].metric("Resolved fallback", diagnostics.get("resolved_fallback", 0))
+            diag_cols[3].metric("Unresolved", diagnostics.get("unresolved", 0))
     with st.expander("Show unresolved addresses"):
         st.dataframe(
             unresolved[["Complainent Address", "Class of Incident", "cleaned_query"]].drop_duplicates(),
@@ -1378,8 +1379,8 @@ def main() -> None:
         )
 
     st.markdown("---")
-    st.markdown("### Full Data View")
-    st.dataframe(result_df, width="stretch", hide_index=True)
+    with st.expander("📋 Full Data View", expanded=False):
+        st.dataframe(result_df, width="stretch", hide_index=True)
 
 
 if __name__ == "__main__":
