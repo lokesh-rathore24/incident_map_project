@@ -5,13 +5,16 @@ from typing import Dict, List, Optional, Tuple
 
 import base64
 import hashlib
-import inspect
 import io
 
 import pandas as pd
-import pydeck as pdk
 import requests
 import streamlit as st
+import folium
+from branca.element import MacroElement
+from folium.plugins import Fullscreen, HeatMap, MarkerCluster
+from jinja2 import Template
+from streamlit_folium import st_folium
 
 from classifier import classify_dataframe
 from geocoding import geocode_address, geocode_google_address, load_cache, normalize_address, save_cache
@@ -63,27 +66,79 @@ def load_local_icons() -> Dict[str, str]:
 
 ICON_MAPPING = load_local_icons()
 
+class MapLegend(MacroElement):
+    def __init__(self, entries: List[Dict[str, str]]):
+        super().__init__()
+        self._name = "MapLegend"
+        self.entries = entries
+        self._template = Template(
+            """
+            {% macro html(this, kwargs) %}
+            <div style="position: fixed; bottom: 60px; left: 10px; z-index:9999; background: rgba(30, 30, 30, 0.85); color: white; padding: 12px 14px; border-radius: 14px; box-shadow: 0 0 18px rgba(0,0,0,0.25); font-size: 13px; max-height: 340px; overflow-y: auto;">
+                <div style="font-weight: 700; margin-bottom: 8px; letter-spacing: 0.02em;">Incident legend</div>
+                {% for entry in this.entries %}
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                        {% if entry.icon %}
+                            <span style="width: 22px; height: 22px; background: rgba(255,255,255,0.1); border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden;">
+                                <img src="{{ entry.icon }}" style="width: 18px; height: 18px; object-fit: contain;" />
+                            </span>
+                        {% elif entry.emoji %}
+                            <span style="font-size: 16px; width: 22px; display: inline-flex; align-items: center; justify-content: center;">{{ entry.emoji }}</span>
+                        {% else %}
+                            <span style="width: 14px; height: 14px; background: {{ entry.color }}; border-radius: 4px; display: inline-block;"></span>
+                        {% endif %}
+                        <span style="line-height: 1.2;">{{ entry.label }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+            {% endmacro %}
+            """
+        )
+
 CATEGORY_COLOR_MAPPING: Dict[str, List[int]] = {
-    "Cyber Crime (other than financial fraud)": [35, 122, 255, 180],
-    "Cyber Financial Fraud": [123, 31, 162, 180],
-    "Other IPC/BNS Crimes": [255, 153, 51, 180],
-    "Miscellaneous": [96, 125, 139, 180],
-    "Crime Against SC/ST": [244, 67, 54, 180],
-    "Crime against Children": [255, 193, 7, 180],
-    "Matrimonial Dispute": [233, 30, 99, 180],
-    "Illegal Immigration": [0, 150, 136, 180],
-    "Job Related Fraud": [121, 85, 72, 180],
-    "Property/Land Dispute": [76, 175, 80, 180],
-    "Other Economic Offence": [255, 87, 34, 180],
-    "Noise Pollution": [63, 81, 181, 180],
-    "Runaway Couples": [156, 39, 176, 180],
-    "Security Threat": [244, 67, 54, 180],
-    "Minor Accident": [255, 235, 59, 180],
-    "Crime Against Women": [233, 30, 99, 180],
-    "Corruption/Demand of Bribe": [255, 152, 0, 180],
-    "Lost Property": [121, 85, 72, 180],
-    "Hurt": [244, 67, 54, 180],
-    "Intimidation": [63, 81, 181, 180],
+    "Cyber Crime (other than financial fraud)": [209, 89, 27, 200],
+    "Cyber Financial Fraud": [192, 57, 43, 200],
+    "Other IPC/BNS Crimes": [236, 94, 59, 200],
+    "Miscellaneous": [120, 85, 60, 200],
+    "Crime Against SC/ST": [180, 20, 30, 200],
+    "Crime against Children": [229, 115, 30, 200],
+    "Matrimonial Dispute": [170, 40, 70, 200],
+    "Illegal Immigration": [150, 55, 60, 200],
+    "Job Related Fraud": [155, 50, 50, 200],
+    "Property/Land Dispute": [205, 93, 56, 200],
+    "Other Economic Offence": [220, 70, 40, 200],
+    "Noise Pollution": [180, 50, 50, 200],
+    "Runaway Couples": [190, 65, 65, 200],
+    "Security Threat": [200, 45, 45, 200],
+    "Minor Accident": [226, 128, 21, 200],
+    "Crime Against Women": [210, 50, 70, 200],
+    "Corruption/Demand of Bribe": [255, 140, 0, 200],
+    "Lost Property": [140, 75, 45, 200],
+    "Hurt": [205, 45, 45, 200],
+    "Intimidation": [170, 40, 70, 200],
+}
+
+CATEGORY_EMOJI_MAPPING: Dict[str, str] = {
+    "Cyber Crime (other than financial fraud)": "🖥️",
+    "Cyber Financial Fraud": "💳",
+    "Other IPC/BNS Crimes": "⚖️",
+    "Miscellaneous": "🧩",
+    "Crime Against SC/ST": "🛑",
+    "Crime against Children": "👶",
+    "Matrimonial Dispute": "💔",
+    "Illegal Immigration": "🌍",
+    "Job Related Fraud": "🕵️",
+    "Property/Land Dispute": "🏠",
+    "Other Economic Offence": "💰",
+    "Noise Pollution": "🔊",
+    "Runaway Couples": "💑",
+    "Security Threat": "🚨",
+    "Minor Accident": "🚑",
+    "Crime Against Women": "👩",
+    "Corruption/Demand of Bribe": "💸",
+    "Lost Property": "🔍",
+    "Hurt": "🩹",
+    "Intimidation": "⚠️",
 }
 
 
@@ -207,16 +262,53 @@ def geocode_dataframe(
     return output, geocoded_rows, diagnostics
 
 
-@st.cache_data
-def build_map(dataframe: pd.DataFrame, show_labels: bool, map_style: str) -> Optional[Tuple[pdk.Deck, List[str]]]:
+def geocode_search_area(
+    query: str,
+    district: str,
+    state: str,
+    country: str,
+    api_key: str = "",
+) -> Optional[Tuple[float, float]]:
+    if not query or not query.strip():
+        return None
+
+    session = requests.Session()
+    if api_key:
+        result = geocode_google_address(
+            query,
+            api_key=api_key,
+            district=district,
+            state=state,
+            country=country,
+            session=session,
+        )
+    else:
+        result = geocode_address(
+            query,
+            district=district,
+            state=state,
+            country=country,
+            session=session,
+        )
+
+    if result and result.get("lat") is not None and result.get("lon") is not None:
+        return float(result["lat"]), float(result["lon"])
+    return None
+
+
+def build_map(
+    dataframe: pd.DataFrame,
+    show_labels: bool,
+    map_style: str,
+    center_location: Optional[Tuple[float, float]] = None,
+    zoom_start: int = 10,
+) -> Optional[folium.Map]:
     valid_points = dataframe.dropna(subset=["latitude", "longitude"]).copy()
     if valid_points.empty:
         return None
 
     classes = sorted(valid_points["Class of Incident"].dropna().astype(str).unique().tolist())
 
-    # Aggregate by location and incident class to avoid rendering duplicate markers
-    # for multiple records at the exact same lat/lon.
     agg_points = (
         valid_points
         .groupby(["latitude", "longitude", "Class of Incident"], as_index=False)
@@ -226,115 +318,114 @@ def build_map(dataframe: pd.DataFrame, show_labels: bool, map_style: str) -> Opt
         )
     )
     agg_points = agg_points.rename(columns={"Complainent_Address": "Complainent Address"})
-    agg_points["case_count_str"] = agg_points["case_count"].astype(str)
+    agg_points["icon_url"] = agg_points["Class of Incident"].astype(str).map(
+        lambda class_name: ICON_MAPPING.get(class_name, DEFAULT_MARKER_ICON)
+    )
     agg_points["fill_color"] = agg_points["Class of Incident"].astype(str).map(
         lambda class_name: CATEGORY_COLOR_MAPPING.get(class_name, [96, 125, 139, 180])
     )
-    agg_points["elevation"] = agg_points["case_count"] * 40
-    agg_points["count_color"] = agg_points["case_count"].apply(
-        lambda c: [255, 50, 50, 255] if c >= 3 else [255, 255, 255, 255]
+
+    if pd.notna(valid_points["latitude"].mean()) and pd.notna(valid_points["longitude"].mean()):
+        center_lat = float(valid_points["latitude"].mean())
+        center_lon = float(valid_points["longitude"].mean())
+    else:
+        center_lat = 29.6857
+        center_lon = 76.9905
+
+    tile_choices = {
+        "Light": "CartoDB positron",
+        "Dark": "CartoDB dark_matter",
+        "Satellite": "Esri.WorldImagery",
+        "Road": "OpenStreetMap",
+    }
+    selected_tile = tile_choices.get(map_style, "CartoDB positron")
+
+    map_center = list(center_location) if center_location else [center_lat, center_lon]
+    effective_zoom = zoom_start if center_location else 10
+
+    m = folium.Map(
+        location=map_center,
+        zoom_start=effective_zoom,
+        tiles=selected_tile,
+        control_scale=True,
+        prefer_canvas=True,
     )
-    agg_points["icon_data"] = agg_points["Class of Incident"].astype(str).map(
-        lambda class_name: {
-            "url": ICON_MAPPING.get(class_name, DEFAULT_MARKER_ICON),
-            "width": 64,
-            "height": 64,
-            "anchorY": 64,
+
+    for style_name, tile_name in tile_choices.items():
+        if tile_name != selected_tile:
+            folium.TileLayer(tile_name, name=style_name, control=True).add_to(m)
+
+    heat_data = agg_points.apply(
+        lambda row: [row["latitude"], row["longitude"], float(row["case_count"])], axis=1
+    ).tolist()
+    if heat_data:
+        heat_layer = folium.FeatureGroup(name="Heatmap", overlay=True, control=True)
+        HeatMap(
+            heat_data,
+            radius=24,
+            blur=18,
+            max_zoom=14,
+            min_opacity=0.35,
+            gradient={
+                0.2: "yellow",
+                0.4: "orange",
+                0.6: "red",
+                0.8: "darkred",
+                1.0: "maroon",
+            },
+        ).add_to(heat_layer)
+        heat_layer.add_to(m)
+
+    marker_group = folium.FeatureGroup(name="Incident icons", overlay=True, control=True)
+    marker_cluster = MarkerCluster().add_to(marker_group)
+    for _, row in agg_points.iterrows():
+        icon_url = row["icon_url"]
+        try:
+            icon = folium.CustomIcon(icon_url, icon_size=(42, 42), icon_anchor=(21, 42))
+        except Exception:
+            icon = folium.Icon(color="darkblue", icon="info-sign")
+
+        popup_html = (
+            f"<div style='font-size:14px; line-height:1.4;'>"
+            f"<strong>{row['Class of Incident']}</strong><br/>"
+            f"<em>{row['Complainent Address']}</em><br/>"
+            f"<span style='font-weight:600;'>Count: {row['case_count']}</span>"
+            f"</div>"
+        )
+
+        marker = folium.Marker(
+            location=[row["latitude"], row["longitude"]],
+            icon=icon,
+            popup=folium.Popup(popup_html, max_width=300),
+            tooltip=row["Class of Incident"] if show_labels else None,
+        )
+        marker.add_to(marker_cluster)
+
+    marker_group.add_to(m)
+
+    legend_entries = [
+        {
+            "label": class_name,
+            "color": f"rgba({color[0]}, {color[1]}, {color[2]}, 0.9)",
+            "icon": ICON_MAPPING.get(class_name, ""),
+            "emoji": CATEGORY_EMOJI_MAPPING.get(class_name, ""),
         }
-    )
+        for class_name, color in CATEGORY_COLOR_MAPPING.items()
+        if class_name in classes
+    ]
+    if legend_entries:
+        m.get_root().add_child(MapLegend(legend_entries))
 
-    center_lat = 29.6857
-    center_lon = 76.9905
-    zoom = 10.5
-
-    column_layer = pdk.Layer(
-        "ColumnLayer",
-        data=agg_points,
-        get_position="[longitude, latitude]",
-        get_elevation="elevation",
-        radius=30,
-        get_fill_color="fill_color",
-        pickable=True,
-        extruded=True,
-        opacity=0.8,
-    )
-
-    heatmap_layer = pdk.Layer(
-        "HeatmapLayer",
-        data=agg_points,
-        get_position="[longitude, latitude]",
-        get_weight="case_count",
-        aggregation="SUM",
-        radiusPixels=20,
-    )
-
-    icon_layer = pdk.Layer(
-        "IconLayer",
-        data=agg_points,
-        get_icon="icon_data",
-        get_size=24,
-        size_scale=1.5,
-        get_position="[longitude, latitude, elevation + 45]",
-        pickable=False,
-    )
-
-    text_layer = pdk.Layer(
-        "TextLayer",
-        data=agg_points,
-        get_position="[longitude, latitude, elevation + 55]",
-        get_text="Class of Incident",
-        get_size=12,
-        get_color=[20, 20, 20, 220],
-        get_angle=0,
-        get_text_anchor="'start'",
-        get_alignment_baseline="'center'",
-        get_pixel_offset=[8, 0],
-        pickable=False,
-    )
-
-    count_layer = pdk.Layer(
-        "TextLayer",
-        data=agg_points,
-        get_position="[longitude, latitude, elevation + 22]",
-        get_text="case_count_str",
-        get_size=18,
-        get_color="count_color",
-        get_alignment_baseline="'center'",
-        get_text_anchor="'middle'",
-        font_weight="'bold'",
-        pickable=False,
-    )
-
-    view_state = pdk.ViewState(latitude=center_lat, longitude=center_lon, zoom=zoom, pitch=45, bearing=0)
-    layers = [heatmap_layer, column_layer, icon_layer, count_layer]
-    if show_labels:
-        layers.append(text_layer)
-
-    pydeck_style = "dark"
-    if map_style == "Light":
-        pydeck_style = "light"
-    elif map_style == "Satellite":
-        pydeck_style = "satellite"
-    elif map_style == "Road":
-        pydeck_style = "road"
-
-    deck = pdk.Deck(
-        layers=layers,
-        initial_view_state=view_state,
-        tooltip={"text": "Class: {Class of Incident}\nLocation: {Complainent Address}\nIncidents at this location: {case_count}"},
-        map_style=pydeck_style,
-    )
-    return deck, classes
+    Fullscreen(position="topright").add_to(m)
+    folium.LayerControl(collapsed=True).add_to(m)
+    return m
 
 
-def _render_pydeck_chart(deck: pdk.Deck, key: Optional[str] = None):
-    signature = inspect.signature(st.pydeck_chart)
-    params = signature.parameters
-    if "use_container_width" in params:
-        return st.pydeck_chart(deck, use_container_width=True, key=key)
-    if "width" in params:
-        return st.pydeck_chart(deck, width="stretch", key=key)
-    return st.pydeck_chart(deck, key=key)
+def _render_folium_map(m: folium.Map, key: Optional[str] = None):
+    if m is None:
+        st.warning("No valid coordinates found to render the map.")
+        return
+    st_folium(m, width="100%", height=680, key=key)
 
 
 def _init_view_state(view_id: int, available_classes: List[str], default_date_range=None) -> None:
@@ -371,7 +462,17 @@ def _init_view_state(view_id: int, available_classes: List[str], default_date_ra
         _ss[filter_key] = {c: True for c in available_classes}
 
 
-def render_map_view(view_id: int, df: pd.DataFrame, available_classes: List[str], map_style: str, datetime_cols: List[str]) -> None:
+def render_map_view(
+    view_id: int,
+    df: pd.DataFrame,
+    available_classes: List[str],
+    map_style: str,
+    datetime_cols: List[str],
+    district: str,
+    state: str,
+    country: str,
+    google_api_key: str,
+) -> None:
     with st.container(border=True):
         # --- Compute date bounds early so we can pre-init state --------
         date_range_defaults = None
@@ -402,6 +503,40 @@ def render_map_view(view_id: int, df: pd.DataFrame, available_classes: List[str]
             if st.button("🗑️", key=f"del_{view_id}", help="Delete this map view", width="stretch"):
                 st.session_state["map_view_ids"].remove(view_id)
                 st.rerun()
+
+        search_key = f"search_query_{view_id}"
+        search_button_key = f"search_btn_{view_id}"
+        center_key = f"map_center_{view_id}"
+        zoom_key = f"map_zoom_{view_id}"
+
+        if center_key not in st.session_state:
+            st.session_state[center_key] = None
+            st.session_state[zoom_key] = 10
+
+        with st.expander("🔎 Search by area"):
+            search_query = st.text_input(
+                "Search area to center the map",
+                key=search_key,
+                placeholder="e.g. Sector 5, Karnal",
+                label_visibility="collapsed",
+            )
+            if st.button("Focus area", key=search_button_key, use_container_width=True):
+                if not search_query.strip():
+                    st.warning("Enter a location name to search.")
+                else:
+                    location = geocode_search_area(
+                        search_query,
+                        district=district,
+                        state=state,
+                        country=country,
+                        api_key=google_api_key,
+                    )
+                    if location:
+                        st.session_state[center_key] = location
+                        st.session_state[zoom_key] = 13
+                        st.success(f"Centered on: {search_query}")
+                    else:
+                        st.warning("Could not resolve that area. Try a more specific address or place.")
 
         view_df = df.copy()
 
@@ -488,19 +623,37 @@ def render_map_view(view_id: int, df: pd.DataFrame, available_classes: List[str]
         metrics[2].metric("Unresolved Records", failed_count)
 
         reset_count = st.session_state.get(f"reset_count_{view_id}", 0)
+        center_location = st.session_state.get(center_key)
+        zoom_start = st.session_state.get(zoom_key, 10)
         with st.spinner("Rendering incidents on map..."):
-            map_data = build_map(view_df, show_labels=show_labels, map_style=map_style)
-            if map_data:
-                deck, _ = map_data
-                # Changing the key forces Streamlit to fully remount the PyDeck component,
-                # which re-applies initial_view_state (zoom + position reset)
-                _render_pydeck_chart(deck, key=f"map_{view_id}_{reset_count}")
-            else:
-                st.warning("No valid coordinates found to render map.")
+            map_data = build_map(
+                view_df,
+                show_labels=show_labels,
+                map_style=map_style,
+                center_location=center_location,
+                zoom_start=zoom_start,
+            )
+            _render_folium_map(map_data, key=f"map_{view_id}_{reset_count}")
 
 
 def main() -> None:
     st.set_page_config(page_title="CrimeLens", layout="wide")
+    st.markdown(
+        """
+        <style>
+        .stButton>button, .stDownloadButton>button {border-radius: 0.9rem; padding: 0.85rem 1rem;}
+        .stTextInput>div>div>input, .stSelectbox>div>div>select, .stTextArea>div>div>textarea {
+            border-radius: 0.85rem;
+            padding: 0.7rem 0.8rem;
+        }
+        .stProgress>div>div {border-radius: 1rem;}
+        .stMetric > div {border-radius: 1rem;}
+        .css-1d391kg {padding-top: 1rem;}
+        .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {color: #111827;}
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     st.title("CrimeLens")
     st.caption("Upload complaint data, set location scope, geocode with Nominatim/Google, and inspect incident density.")
 
@@ -510,12 +663,16 @@ def main() -> None:
     with col_pop:
         with st.popover("ℹ️"):
             st.markdown("**How to use this app:**")
-            st.markdown("1. **Upload** an `.xlsx` file containing incident data.")
-            st.markdown("2. **Ensure** it has `Complainent Address` and `Class of Incident` columns. A `Date` column is also recommended.")
-            st.markdown("3. **Geocode:** Set your scope and click *Geocode missing addresses* to resolve locations.")
-            st.markdown("4. **Multiple Views:** Click *✨ Add New Map View* at the bottom to compare different maps side-by-side.")
-            st.markdown("5. **Customize:** Click the Map View title to rename it. Use the *⚙️ Filter & Legend* to show/hide specific incident types.")
-            st.markdown("6. **Time Travel:** Select a Date Range just below the Map Name to filter incidents by time for that specific view.")
+            st.markdown("1. **Upload** an `.xlsx` file with your incident data.")
+            st.markdown("2. **Required columns:** `Complainent Address` and `Class of Incident`. Add `Date` if you want time-based filtering.")
+            st.markdown("3. **AI classification:** If you have `Complaint Description` and an OpenAI key in Streamlit secrets, the app will classify incidents automatically.")
+            st.markdown("4. **Geocode:** Set district/state/country and click *Geocode missing addresses* to resolve coordinates with cache support.")
+            st.markdown("5. **Area search:** Use the *🔎 Search by area* panel in each map view to center the map on a neighborhood or landmark.")
+            st.markdown("6. **Map views:** Click *✨ Add New Map View* to compare different filters or areas side-by-side.")
+            st.markdown("7. **Filters & legend:** Open the *⚙️ Filter & Legend* panel to show/hide categories and enable class labels.")
+            st.markdown("8. **Visuals:** The map shows category icons and a heatmap overlay, with layer controls to toggle them.")
+            st.markdown("9. **Reset:** Use *Reset session result* to clear geocoding and start fresh without re-uploading.")
+            st.markdown("10. **Inspect data:** Expand unresolved addresses and scroll down to view the full geocoded data table.")
 
     col_upload, col_sample = st.columns([3, 1])
     with col_upload:
@@ -732,14 +889,44 @@ def main() -> None:
     while i < len(view_ids):
         # If there's only 1 view remaining, render it full-width
         if i == len(view_ids) - 1:
-            render_map_view(view_ids[i], result_df, available_classes, map_style, datetime_cols)
+            render_map_view(
+                view_ids[i],
+                result_df,
+                available_classes,
+                map_style,
+                datetime_cols,
+                district,
+                state,
+                country,
+                google_api_key,
+            )
             i += 1
         else:
             cols = st.columns(2)
             with cols[0]:
-                render_map_view(view_ids[i], result_df, available_classes, map_style, datetime_cols)
+                render_map_view(
+                    view_ids[i],
+                    result_df,
+                    available_classes,
+                    map_style,
+                    datetime_cols,
+                    district,
+                    state,
+                    country,
+                    google_api_key,
+                )
             with cols[1]:
-                render_map_view(view_ids[i+1], result_df, available_classes, map_style, datetime_cols)
+                render_map_view(
+                    view_ids[i+1],
+                    result_df,
+                    available_classes,
+                    map_style,
+                    datetime_cols,
+                    district,
+                    state,
+                    country,
+                    google_api_key,
+                )
             i += 2
 
     unresolved = result_df[result_df["latitude"].isna() | result_df["longitude"].isna()]

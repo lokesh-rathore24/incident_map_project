@@ -2,5 +2,6 @@ streamlit
 pandas
 openpyxl
 requests
-pydeck
+folium
+streamlit-folium
 openai
