@@ -425,7 +425,13 @@ def _render_folium_map(m: folium.Map, key: Optional[str] = None):
     if m is None:
         st.warning("No valid coordinates found to render the map.")
         return
-    st_folium(m, width="100%", height=680, key=key)
+    st_folium(
+        m,
+        width="100%",
+        height=680,
+        key=key,
+        returned_objects=[],
+    )
 
 
 def _init_view_state(view_id: int, available_classes: List[str], default_date_range=None) -> None:
