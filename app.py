@@ -6,19 +6,24 @@ from typing import Dict, List, Optional, Tuple
 import base64
 import hashlib
 import io
+import json
+import re
 
 import pandas as pd
 import requests
 import streamlit as st
 import folium
+from openai import OpenAI
 from branca.element import MacroElement
 from folium.plugins import Fullscreen, HeatMap, MarkerCluster
 from jinja2 import Template
 from streamlit_folium import st_folium
+import logging 
+
 
 from classifier import classify_dataframe
 from geocoding import geocode_address, geocode_google_address, load_cache, normalize_address, save_cache
-
+logger = logging.getLogger(__name__)
 
 REQUIRED_COLUMNS = ["Complainent Address", "Class of Incident"]
 LOG_PATH = Path("nominatim.log")
@@ -434,6 +439,322 @@ def _render_folium_map(m: folium.Map, key: Optional[str] = None):
     )
 
 
+def generate_ai_insights(dataframe: pd.DataFrame, openai_api_key: str) -> dict:
+    insights = {
+        "has_insights": False,
+        "top_area": "",
+        "top_category": "",
+        "area_top_category": "",
+        "recommended_action": "",
+    }
+
+    if dataframe.empty:
+        return insights
+
+    working = dataframe.copy()
+    working["cleaned_query"] = working.get("cleaned_query", pd.Series([""] * len(working), index=working.index))
+    working["analysis_area"] = working["cleaned_query"].fillna("").astype(str).str.strip()
+    fallback_addr = working["Complainent Address"].fillna("").astype(str).str.strip()
+    working.loc[working["analysis_area"] == "", "analysis_area"] = fallback_addr
+    working["analysis_area"] = working["analysis_area"].replace({"": "Unresolved location"})
+
+    area_counts = working["analysis_area"].value_counts()
+    if area_counts.empty:
+        return insights
+
+    top_area = area_counts.index[0]
+    total_incidents = len(working)
+    class_series = working["Class of Incident"].fillna("Miscellaneous").astype(str)
+    top_category = class_series.mode().iloc[0] if not class_series.empty else "Miscellaneous"
+    category_counts = class_series.value_counts().head(5)
+
+    area_rows = working.loc[working["analysis_area"] == top_area, "Class of Incident"].fillna("Miscellaneous").astype(str)
+    area_top_category = area_rows.mode().iloc[0] if not area_rows.empty else top_category
+    top_area_desc = "unresolved location data" if top_area == "Unresolved location" else top_area
+
+    def _format_counts(series: pd.Series) -> str:
+        return "; ".join(f"{idx}: {count}" for idx, count in series.items())
+
+    category_summary = _format_counts(category_counts)
+    area_summary = _format_counts(area_counts.head(5))
+
+    fallback_action = (
+        f"As Police SP, assign directed patrolling and local intelligence resources to {top_area_desc}. "
+        f"Focus on preventing and responding promptly to {area_top_category} incidents in this area."
+    )
+
+    if not openai_api_key:
+        insights.update(
+            has_insights=True,
+            top_area=top_area_desc,
+            top_category=top_category,
+            area_top_category=area_top_category,
+            recommended_action=fallback_action,
+        )
+        return insights
+
+    prompt = (
+        "You are an Indian Police Superintendent. Review the incident summary below and generate a concise, formal AI insights statement for the uploaded data. "
+        "Provide a single top incident area, the dominant incident category, and the recommended operational action for the Police SP. "
+        "Return ONLY valid JSON with the keys top_area, top_category, and recommended_action. "
+        "Do not include any additional text, lists, markdown, or explanation."
+        "\n\n" 
+        "Incident summary:\n"
+        f"- Total incidents: {total_incidents}\n"
+        f"- Top 5 incident categories: {category_summary}\n"
+        f"- Top 5 areas by incident count: {area_summary}\n"
+        f"- Primary area incident category: {area_top_category}\n"
+        f"- Use the phrase 'As Police SP' in the recommended action."
+    )
+
+    try:
+        client = OpenAI(api_key=openai_api_key)
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {"role": "system", "content": "You are a crime data analyst for police operations."},
+                {"role": "user", "content": prompt},
+            ],
+            temperature=0,
+        )
+        raw_text = response.choices[0].message.content.strip()
+        raw_text = re.sub(r"^```(?:json)?\s*", "", raw_text)
+        raw_text = re.sub(r"\s*```$", "", raw_text)
+
+        parsed = json.loads(raw_text)
+        if isinstance(parsed, dict):
+            insights.update(
+                has_insights=True,
+                top_area=parsed.get("top_area", top_area_desc),
+                top_category=parsed.get("top_category", top_category),
+                recommended_action=parsed.get("recommended_action", fallback_action),
+                area_top_category=area_top_category,
+            )
+            return insights
+    except Exception as exc:
+        print(f"AI insights generation failed: {exc}", flush=True)
+
+    insights.update(
+        has_insights=True,
+        top_area=top_area_desc,
+        top_category=top_category,
+        area_top_category=area_top_category,
+        recommended_action=fallback_action,
+    )
+    return insights
+
+
+def get_dataset_profile(dataframe: pd.DataFrame) -> str:
+    """Generate a highly comprehensive textual profile of the dataset for LLM ingestion."""
+    if dataframe.empty:
+        return "The dataset is currently empty."
+    
+    total_records = len(dataframe)
+    
+    # 1. Category distribution
+    class_col = "Class of Incident" if "Class of Incident" in dataframe.columns else ""
+    if class_col and not dataframe[class_col].dropna().empty:
+        category_counts = dataframe[class_col].value_counts()
+        category_pcts = dataframe[class_col].value_counts(normalize=True) * 100
+        category_profile = "\n".join([
+            f"- {cat}: {count} incidents ({pct:.2f}%)" 
+            for cat, count, pct in zip(category_counts.index, category_counts.values, category_pcts.values)
+        ])
+    else:
+        category_profile = "- No category classification data available."
+
+    # 2. Spatial distribution (Hotspots)
+    addr_col = "Complainent Address" if "Complainent Address" in dataframe.columns else ""
+    if addr_col and not dataframe[addr_col].dropna().empty:
+        working = dataframe.copy()
+        if "cleaned_query" in working.columns:
+            working["analysis_area"] = working["cleaned_query"].fillna("").astype(str).str.strip()
+            working.loc[working["analysis_area"] == "", "analysis_area"] = working[addr_col].fillna("").astype(str).str.strip()
+        else:
+            working["analysis_area"] = working[addr_col].fillna("").astype(str).str.strip()
+        
+        working["analysis_area"] = working["analysis_area"].replace({"": "Unresolved location"})
+        area_counts = working["analysis_area"].value_counts()
+        
+        top_areas = area_counts.head(15)
+        spatial_profile_lines = []
+        for area, count in top_areas.items():
+            area_rows = working[working["analysis_area"] == area]
+            if class_col and not area_rows[class_col].dropna().empty:
+                top_cats_in_area = area_rows[class_col].value_counts().head(3)
+                cats_str = ", ".join([f"{c} ({cnt})" for c, cnt in top_cats_in_area.items()])
+                spatial_profile_lines.append(f"- {area}: {count} incidents. Primary categories: {cats_str}")
+            else:
+                spatial_profile_lines.append(f"- {area}: {count} incidents.")
+        spatial_profile = "\n".join(spatial_profile_lines)
+    else:
+        spatial_profile = "- No spatial/address data available."
+
+    # 3. Temporal patterns
+    temporal_profile = "- No temporal/date data available."
+    date_cols = []
+    for col in dataframe.columns:
+        if pd.api.types.is_datetime64_any_dtype(dataframe[col]):
+            date_cols.append(col)
+        elif dataframe[col].dtype == object and any(x in col.lower() for x in ["date", "time", "timestamp"]):
+            try:
+                pd.to_datetime(dataframe[col].dropna().head(5), errors="raise")
+                date_cols.append(col)
+            except:
+                pass
+                
+    if date_cols:
+        date_col = date_cols[0]
+        working = dataframe.copy()
+        working[date_col] = pd.to_datetime(working[date_col], errors="coerce")
+        valid_dates = working[date_col].dropna()
+        if not valid_dates.empty:
+            min_date = valid_dates.min().strftime('%Y-%m-%d')
+            max_date = valid_dates.max().strftime('%Y-%m-%d')
+            
+            working["day_of_week"] = valid_dates.dt.day_name()
+            dow_counts = working["day_of_week"].value_counts()
+            dow_str = ", ".join([f"{day} ({count})" for day, count in dow_counts.items()])
+            
+            temporal_profile = (
+                f"- Time Range: from {min_date} to {max_date}\n"
+                f"- Incidents by day of the week: {dow_str}"
+            )
+
+    # 4. Qualitative samples
+    desc_col = "Complaint Description" if "Complaint Description" in dataframe.columns else ""
+    qualitative_profile = ""
+    if desc_col and not dataframe[desc_col].dropna().empty:
+        qualitative_profile = "\nRepresentative Sample Complaints by Category:\n"
+        categories = dataframe[class_col].dropna().unique() if class_col in dataframe.columns else ["General"]
+        for cat in categories[:8]:
+            cat_rows = dataframe[dataframe[class_col] == cat].dropna(subset=[desc_col])
+            if not cat_rows.empty:
+                samples = cat_rows[desc_col].head(2).tolist()
+                qualitative_profile += f"\nCategory: {cat}\n"
+                for s in samples:
+                    clean_s = " ".join(str(s).split())
+                    if len(clean_s) > 200:
+                        clean_s = clean_s[:200] + "..."
+                    qualitative_profile += f"  - \"{clean_s}\"\n"
+
+    profile = (
+        f"DATASET ANALYSIS PROFILE\n"
+        f"========================\n"
+        f"Total Recorded Incidents: {total_records}\n\n"
+        f"Incident Category Breakdown:\n{category_profile}\n\n"
+        f"Top Spatial Hotspots & Category Concentrations:\n{spatial_profile}\n\n"
+        f"Temporal Frequency & Distribution:\n{temporal_profile}\n"
+        f"{qualitative_profile}"
+    )
+    return profile
+
+
+def generate_deep_ai_report(dataframe: pd.DataFrame, openai_api_key: str) -> str:
+    """Generate a highly detailed crime analysis and threat intelligence report."""
+    if not openai_api_key:
+        return "⚠️ OpenAI API key is missing. Please set the `OPEN_AI_API_KEY` secret in `.streamlit/secrets.toml`."
+
+    profile = get_dataset_profile(dataframe)
+    
+    prompt = f"""You are a Senior Law Enforcement Intelligence Analyst and Police Strategist.
+Your goal is to perform a meticulous forensic analysis of the provided complaint data profile and generate a comprehensive, highly authoritative Tactical & Strategic Crime Intelligence Report.
+
+Use a professional, objective, and commanding law enforcement tone. Incorporate the provided statistics, address locations, and complaint examples to produce a bespoke, deep analysis.
+
+Please structure your report into EXACTLY these 6 sections, using beautiful and clear Markdown formatting:
+
+# 🔍 CrimeLens Deep Intelligence & Threat Analysis Report
+
+## 1. Executive Summary & Strategic Overview
+- Synthesize the overall scale and critical trends of the threat landscape.
+- Highlight the primary drivers behind the crime statistics.
+- Provide a concise assessment of current police preparedness and general threat level.
+
+## 2. Geographical Hotspots & Spatial Risk Profiling
+- Analyze specific addresses, neighborhoods, and zones experiencing high density.
+- Distinguish between areas with resolved geolocations and any clusters of unresolved address issues that might indicate new unauthorized developments or obscure zoning.
+- Evaluate the risk index of these locations.
+
+## 3. Temporal Behavior & Peak Incident Trends
+- Detail day-of-week and time-series patterns (if present).
+- Analyze the scheduling of various incident categories (e.g., do cyber financial frauds spike on weekends? do matrimonial disputes or hurts occur on specific days?).
+- Explain the operational impact of these temporal trends.
+
+## 4. Multi-Category Typologies & Cross-Incident Links
+- Evaluate overlapping links between different categories (e.g., how "Cyber Financial Fraud" correlates with "Job Related Fraud", or how "Property/Land Disputes" escalate into "Hurt" or "Intimidation").
+- Identify complex crime networks or syndicates suggested by the co-occurrence.
+
+## 5. Semantic Threat Signals & Qualitative MO Syntheses
+- Examine the raw descriptions and complaint wording patterns.
+- Identify common keywords, phrases, Modus Operandi (MOs), or psychological indicators in the complaints.
+- Detail the tactics used by offenders based on language signals.
+
+## 6. Commander-Level Actionable Recommendations
+- Provide concrete, highly specific deployment and mitigation strategies.
+- Specify recommended patrolling coordinates or areas, scheduling, and specialized task forces.
+- Propose community outreach, cyber-hygiene awareness, and localized preventative intelligence measures.
+- Use the phrase "As Police SP" to direct operational instructions.
+
+---
+Provided Dataset Profile:
+{profile}
+"""
+
+    try:
+        client = OpenAI(api_key=openai_api_key)
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {"role": "system", "content": "You are a senior law enforcement intelligence officer. You write highly detailed, formal threat analysis reports in Markdown format."},
+                {"role": "user", "content": prompt},
+            ],
+            temperature=0.2,
+        )
+        return response.choices[0].message.content.strip()
+    except Exception as exc:
+        logger.error(f"Deep report generation failed: {exc}")
+        return f"❌ Failed to generate report: {str(exc)}"
+
+
+def ask_data_custom_question(dataframe: pd.DataFrame, question: str, openai_api_key: str) -> str:
+    """Analyze the dataset profile to answer a custom user question."""
+    if not openai_api_key:
+        return "⚠️ OpenAI API key is missing. Please set the `OPEN_AI_API_KEY` secret in `.streamlit/secrets.toml`."
+    if not question.strip():
+        return "⚠️ Please enter a valid question."
+
+    profile = get_dataset_profile(dataframe)
+    
+    prompt = f"""You are a Senior Law Enforcement Intelligence Analyst. A police commander has asked you a specific custom question regarding the uploaded complaint Excel dataset.
+
+Analyze the dataset profile and answer the question thoroughly, objectively, and professionally. 
+Ensure you reference specific counts, locations, temporal peaks, or description patterns from the data to back up your claims. Keep your response highly actionable and clear.
+
+Command Question: "{question}"
+
+---
+Provided Dataset Profile:
+{profile}
+"""
+
+    try:
+        client = OpenAI(api_key=openai_api_key)
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {"role": "system", "content": "You are an expert crime analyst answering direct tactical queries from a Police Superintendent. Respond in professional Markdown."},
+                {"role": "user", "content": prompt},
+            ],
+            temperature=0.2,
+        )
+        return response.choices[0].message.content.strip()
+    except Exception as exc:
+        logger.error(f"Data custom Q&A failed: {exc}")
+        return f"❌ Failed to answer question: {str(exc)}"
+
+
+
 def _init_view_state(view_id: int, available_classes: List[str], default_date_range=None) -> None:
     """Pre-initialise session-state entries for every widget in a map view.
 
@@ -655,7 +976,6 @@ def main() -> None:
         .stProgress>div>div {border-radius: 1rem;}
         .stMetric > div {border-radius: 1rem;}
         .css-1d391kg {padding-top: 1rem;}
-        .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {color: #111827;}
         </style>
         """,
         unsafe_allow_html=True,
@@ -671,7 +991,7 @@ def main() -> None:
             st.markdown("**How to use this app:**")
             st.markdown("1. **Upload** an `.xlsx` file with your incident data.")
             st.markdown("2. **Required columns:** `Complainent Address` and `Class of Incident`. Add `Date` if you want time-based filtering.")
-            st.markdown("3. **AI classification:** If you have `Complaint Description` and an OpenAI key in Streamlit secrets, the app will classify incidents automatically.")
+            st.markdown("3. **AI classification:** Complaint descriptions are automatically classified into incident categories using AI.")
             st.markdown("4. **Geocode:** Set district/state/country and click *Geocode missing addresses* to resolve coordinates with cache support.")
             st.markdown("5. **Area search:** Use the *🔎 Search by area* panel in each map view to center the map on a neighborhood or landmark.")
             st.markdown("6. **Map views:** Click *✨ Add New Map View* to compare different filters or areas side-by-side.")
@@ -707,15 +1027,14 @@ def main() -> None:
 
     with st.container(border=True):
         st.subheader("⚙️ Configuration & Actions")
-        col1, col2, col3, col4 = st.columns(4)
+        col1, col2 = st.columns(2)
         with col1:
             district = st.text_input("District", value="Karnal")
         with col2:
             state = st.text_input("State", value="Haryana")
-        with col3:
-            country = st.text_input("Country", value="India")
-        with col4:
-            map_style = st.selectbox("Base Map Style", ["Light", "Dark", "Satellite", "Road"], index=0)
+            
+        country = "India"
+        map_style = "Light"
 
         # Get Google API Key directly from secrets (no UI)
         google_api_key = st.secrets.get("GOOGLE_MAPS_API_KEY", "")
@@ -772,6 +1091,11 @@ def main() -> None:
         file_hash = hashlib.md5(hash_input).hexdigest()
 
         if st.session_state.get("_ai_classified_hash") != file_hash:
+            # Reset previous file insights report and Q&A state since data changed
+            st.session_state["deep_ai_report"] = None
+            st.session_state["qa_answer"] = None
+            st.session_state["qa_question"] = ""
+            
             placeholder = st.empty()
             with placeholder.container():
                 st.markdown(
@@ -786,7 +1110,7 @@ def main() -> None:
                     ">
                         <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🤖</div>
                         <h3 style="color: #e0e0e0; margin: 0 0 0.5rem 0;">Cleaning file with AI</h3>
-                        <p style="color: #9e9e9e; font-size: 0.9rem;">Classifying complaint descriptions into incident categories using OpenAI</p>
+                        <p style="color: #9e9e9e; font-size: 0.9rem;">Classifying complaint descriptions into incident categories using AI</p>
                     </div>
                     """,
                     unsafe_allow_html=True,
@@ -838,6 +1162,9 @@ def main() -> None:
 
     if clear_geocode:
         st.session_state["geocoded_df"] = None
+        st.session_state["deep_ai_report"] = None
+        st.session_state["qa_answer"] = None
+        st.session_state["qa_question"] = ""
         st.success("Session geocoded result cleared.")
 
     if geocode_now or st.session_state["geocoded_df"] is None:
@@ -854,6 +1181,7 @@ def main() -> None:
         st.success(f"Geocoding finished. New cache hits added: {new_geocodes}")
 
     result_df = st.session_state["geocoded_df"].copy()
+    ai_insights = generate_ai_insights(result_df, openai_api_key)
 
     full_df = st.session_state["geocoded_df"]
     available_classes = sorted(full_df["Class of Incident"].dropna().astype(str).unique().tolist())
@@ -873,7 +1201,105 @@ def main() -> None:
                 except:
                     pass
 
-    st.markdown("---")
+    with st.sidebar:
+        st.markdown("## 🧠 CrimeLens AI Hub")
+        
+        tab_summary, tab_report, tab_qa = st.tabs([
+            "📊 Summary", 
+            "📋 Report", 
+            "💬 Q&A"
+        ])
+        
+        with tab_summary:
+            if ai_insights.get("has_insights"):
+                st.markdown(
+                    f"**Highest concentration:**  \n{ai_insights['top_area']}  \n\n"
+                    f"**Primary category:**  \n{ai_insights['top_category']}  \n\n"
+                    f"**Recommended action:**  \n{ai_insights['recommended_action']}"
+                )
+            else:
+                st.info("No valid incident data is available to generate AI insights.")
+                
+        with tab_report:
+            if "deep_ai_report" not in st.session_state:
+                st.session_state["deep_ai_report"] = None
+                
+            if st.session_state["deep_ai_report"] is None:
+                st.markdown("Generate an expert-level crime analysis and threat intelligence report profiling hotspots and trends.")
+                if st.button("🧠 Generate Deep AI Report", use_container_width=True):
+                    with st.spinner("Generating threat report..."):
+                        report_content = generate_deep_ai_report(result_df, openai_api_key)
+                        st.session_state["deep_ai_report"] = report_content
+                        st.rerun()
+            else:
+                st.markdown(st.session_state["deep_ai_report"])
+                
+                col_down, col_clear = st.columns([0.65, 0.35])
+                with col_down:
+                    st.download_button(
+                        label="⬇️ Download (.md)",
+                        data=st.session_state["deep_ai_report"],
+                        file_name="crimelens_threat_intelligence_report.md",
+                        mime="text/markdown",
+                        use_container_width=True
+                    )
+                with col_clear:
+                    if st.button("🧹 Clear", use_container_width=True, key="clear_report_btn"):
+                        st.session_state["deep_ai_report"] = None
+                        st.rerun()
+
+        with tab_qa:
+            st.markdown("Ask custom questions about the incident data. The AI will analyze the dataset to answer your query.")
+            
+            if "qa_question" not in st.session_state:
+                st.session_state["qa_question"] = ""
+            if "qa_answer" not in st.session_state:
+                st.session_state["qa_answer"] = None
+                
+            st.markdown("🔍 **Enter custom question:**")
+            user_question = st.text_input(
+                "Ask a custom question about the incident data:",
+                placeholder="e.g., Hotspots in Karnal?",
+                key="qa_input_field",
+                label_visibility="collapsed"
+            )
+            
+            col_ask, col_clear_qa = st.columns(2)
+            with col_ask:
+                ask_clicked = st.button("💬 Ask AI", use_container_width=True)
+            with col_clear_qa:
+                clear_clicked = st.button("🧹 Clear", use_container_width=True, key="clear_qa_btn")
+                
+            if ask_clicked:
+                if not user_question.strip():
+                    st.warning("Please enter a question first.")
+                else:
+                    with st.spinner("AI is analyzing data..."):
+                        answer = ask_data_custom_question(result_df, user_question, openai_api_key)
+                        st.session_state["qa_answer"] = answer
+                        st.session_state["qa_question"] = user_question
+                        st.rerun()
+                        
+            if clear_clicked:
+                st.session_state["qa_answer"] = None
+                st.session_state["qa_question"] = ""
+                st.rerun()
+                    
+            if st.session_state["qa_answer"] is not None:
+                st.markdown("<br>", unsafe_allow_html=True)
+                with st.container(border=True):
+                    st.markdown(
+                        f"""
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 1.1rem;">🤖</span>
+                            <strong style="font-size: 0.95rem; color: #1e3a8a;">AI Response Agent</strong>
+                        </div>
+                        """,
+                        unsafe_allow_html=True
+                    )
+                    st.markdown(f"**Q:** *{st.session_state['qa_question']}*")
+                    st.markdown("---")
+                    st.markdown(st.session_state["qa_answer"])
 
     if "map_view_ids" not in st.session_state:
         st.session_state["map_view_ids"] = [1]
