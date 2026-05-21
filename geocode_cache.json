@@ -15,22 +15,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "HNO 3 Street 1 Ramdev colony sector 3 Karnal Karnal"
   },
-  "I/C सीातामाई, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "I/C सीातामाई, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "I/C सीातामाई"
-  },
-  "OMCOLONY, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "OMCOLONY, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "OMCOLONY"
-  },
   "PADHANA, Karnal, Haryana, India_google": {
     "lat": 29.8163748,
     "lon": 76.9563845,
@@ -119,14 +103,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "कुडक तरावडी"
   },
-  "पडवाला, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "पडवाला, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "पडवाला"
-  },
   "रम्बा, Karnal, Haryana, India_google": {
     "lat": 29.7935174,
     "lon": 76.9837477,
@@ -143,30 +119,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "सुल्तानपुर"
   },
-  "सौंकड़ा, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "सौंकड़ा, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "सौंकड़ा"
-  },
-  "सौकड़ा, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "सौकड़ा, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "सौकड़ा"
-  },
-  "गुमटो करनाल, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "गुमटो करनाल, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "गुमटो करनाल"
-  },
   "जोगी माजरा तरावडी, Karnal, Haryana, India_google": {
     "lat": 29.7999607,
     "lon": 76.9334186,
@@ -175,14 +127,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "जोगी माजरा तरावडी"
   },
-  "डाचर, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "डाचर, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "डाचर"
-  },
   "डेरी महोल्ला तरावडी, Karnal, Haryana, India_google": {
     "lat": 29.68971119999999,
     "lon": 76.978825,
@@ -190,30 +134,6 @@
     "matched_query": "डेरी महोल्ला तरावडी, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "डेरी महोल्ला तरावडी"
-  },
-  "डोडवा, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "डोडवा, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "डोडवा"
-  },
-  "तखणा, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "तखणा, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "तखणा"
-  },
-  "तखाना, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "तखाना, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "तखाना"
   },
   "तखाना तरावडी, Karnal, Haryana, India_google": {
     "lat": 29.7999607,
@@ -263,22 +183,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "नडाना"
   },
-  "नरायणा, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "नरायणा, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "नरायणा"
-  },
-  "निवासी329,DDGF CHD CITY करनाल, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "निवासी329,DDGF CHD CITY करनाल, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "निवासी329,DDGF CHD CITY करनाल"
-  },
   "पधाना, Karnal, Haryana, India_google": {
     "lat": 29.8163748,
     "lon": 76.9563845,
@@ -311,14 +215,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "बराना"
   },
-  "बीड नरायणा, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "बीड नरायणा, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "बीड नरायणा"
-  },
   "बीर नरायणा तरावडी, Karnal, Haryana, India_google": {
     "lat": 29.7999607,
     "lon": 76.9334186,
@@ -326,14 +222,6 @@
     "matched_query": "बीर नरायणा तरावडी, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "बीर नरायणा तरावडी"
-  },
-  "भडोली, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "भडोली, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "भडोली"
   },
   "भैणी खुर्द तरावडी, Karnal, Haryana, India_google": {
     "lat": 29.753164,
@@ -391,14 +279,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "न0 15 तरावडी"
   },
-  "न0 15 पहलवान कॉलोनी, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "न0 15 पहलवान कॉलोनी, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "न0 15 पहलवान कॉलोनी"
-  },
   "न0 2 तरावडी, Karnal, Haryana, India_google": {
     "lat": 29.802844,
     "lon": 76.9281788,
@@ -447,14 +327,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "नं5 पास काली माता मन्दिर तरावडी"
   },
-  "सौकडा, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "सौकडा, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "सौकडा"
-  },
   "शामगढ, Karnal, Haryana, India_google": {
     "lat": 29.7730868,
     "lon": 76.9571046,
@@ -487,14 +359,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "शेखनपुर तरावडी"
   },
-  "श्यामगढ, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "श्यामगढ, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "श्यामगढ"
-  },
   "सग्गा, Karnal, Haryana, India_google": {
     "lat": 29.76152489999999,
     "lon": 76.8418246,
@@ -510,14 +374,6 @@
     "matched_query": "सांवत निगदु, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "सांवत निगदु"
-  },
-  "सागाखेडा, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "सागाखेडा, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "सागाखेडा"
   },
   "सुन्दरपुर सधीर, Karnal, Haryana, India_google": {
     "lat": 29.959889,
@@ -566,14 +422,6 @@
     "matched_query": "135-C MADOL TOWN KARNAL, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "135-C MADOL TOWN KARNAL"
-  },
-  "385/14 KARNAL, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "385/14 KARNAL, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "385/14 KARNAL"
   },
   "398 model town knl, Karnal, Haryana, India_google": {
     "lat": 29.697044,
@@ -671,14 +519,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "ASHOKA NARSARI KUNJPURA ROAD KARNAL"
   },
-  "AUGAND, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "AUGAND, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "AUGAND"
-  },
   "BADOLI, Karnal, Haryana, India_google": {
     "lat": 29.4715913,
     "lon": 76.95511239999999,
@@ -767,14 +607,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "BASTADA"
   },
-  "BASU GATI, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "BASU GATI, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "BASU GATI"
-  },
   "BEEER MJARA, Karnal, Haryana, India_google": {
     "lat": 29.7922344,
     "lon": 76.7170574,
@@ -799,30 +631,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "BHOJI KHALSHA"
   },
-  "BOHLAKHALSA, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "BOHLAKHALSA, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "BOHLAKHALSA"
-  },
-  "BRAS, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "BRAS, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "BRAS"
-  },
-  "BRASS, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "BRASS, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "BRASS"
-  },
   "BUDANPUR, Karnal, Haryana, India_google": {
     "lat": 29.54554,
     "lon": 77.0881034,
@@ -838,14 +646,6 @@
     "matched_query": "BUTANKHERI, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "BUTANKHERI"
-  },
-  "BY MAIL, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "BY MAIL, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "BY MAIL"
   },
   "BYANA, Karnal, Haryana, India_google": {
     "lat": 29.8399933,
@@ -919,14 +719,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "DARAR"
   },
-  "DAVTHARA UP, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "DAVTHARA UP, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "DAVTHARA UP"
-  },
   "DELHI, Karnal, Haryana, India_google": {
     "lat": 29.78199249999999,
     "lon": 76.91820969999999,
@@ -934,14 +726,6 @@
     "matched_query": "DELHI, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "DELHI"
-  },
-  "DODVA, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "DODVA, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "DODVA"
   },
   "DYALPURA GATE, Karnal, Haryana, India_google": {
     "lat": 29.6856058,
@@ -1175,14 +959,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "KARAN VIHAR KARNAL"
   },
-  "KARNAL, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "KARNAL, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "KARNAL"
-  },
   "KARSA DOD, Karnal, Haryana, India_google": {
     "lat": 29.8439085,
     "lon": 76.7083984,
@@ -1319,14 +1095,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "MAKHU MAJRA"
   },
-  "MANAS VIHAR, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "MANAS VIHAR, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "MANAS VIHAR"
-  },
   "MANGAL COLONY, Karnal, Haryana, India_google": {
     "lat": 29.6673117,
     "lon": 76.9769075,
@@ -1398,14 +1166,6 @@
     "matched_query": "NAGAL, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "NAGAL"
-  },
-  "NAGLA MEGA, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "NAGLA MEGA, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "NAGLA MEGA"
   },
   "NALI KALAN, Karnal, Haryana, India_google": {
     "lat": 29.7066438,
@@ -1519,14 +1279,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "OLD ANAJ MANDI KARNAL"
   },
-  "PADHNA, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "PADHNA, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "PADHNA"
-  },
   "PADWALA, Karnal, Haryana, India_google": {
     "lat": 29.7943046,
     "lon": 76.8497536,
@@ -1559,22 +1311,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "PANIPAT"
   },
-  "PAYONTA, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "PAYONTA, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "PAYONTA"
-  },
-  "PDANA, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "PDANA, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "PDANA"
-  },
   "PICHOLIYA, Karnal, Haryana, India_google": {
     "lat": 29.5988469,
     "lon": 76.8648893,
@@ -1590,14 +1326,6 @@
     "matched_query": "POLICE LINE KNL, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "POLICE LINE KNL"
-  },
-  "PPT, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "PPT, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "PPT"
   },
   "PRITHVI VIHAR, Karnal, Haryana, India_google": {
     "lat": 29.6634948,
@@ -1726,30 +1454,6 @@
     "matched_query": "SADAR BAZAR KARNAL, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "SADAR BAZAR KARNAL"
-  },
-  "SAGOI, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "SAGOI, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "SAGOI"
-  },
-  "SAHNPUR, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "SAHNPUR, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "SAHNPUR"
-  },
-  "SALARPUR ROAD, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "SALARPUR ROAD, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "SALARPUR ROAD"
   },
   "SALWAN, Karnal, Haryana, India_google": {
     "lat": 29.5027953,
@@ -1919,14 +1623,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "SIRSI"
   },
-  "SUBAHS COLONY, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "SUBAHS COLONY, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "SUBAHS COLONY"
-  },
   "SYAMGHAR, Karnal, Haryana, India_google": {
     "lat": 29.7730868,
     "lon": 76.9571046,
@@ -1967,14 +1663,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "TEHSIL NISSING DISTIC KARNAL"
   },
-  "THAKHNA, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "THAKHNA, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "THAKHNA"
-  },
   "TRAVDI, Karnal, Haryana, India_google": {
     "lat": 29.7999607,
     "lon": 76.9334186,
@@ -1982,14 +1670,6 @@
     "matched_query": "TRAVDI, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "TRAVDI"
-  },
-  "TWR, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "TWR, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "TWR"
   },
   "UCHANI KARNAL, Karnal, Haryana, India_google": {
     "lat": 29.7322253,
@@ -2023,14 +1703,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "VIKASH NAGAR KARNAL"
   },
-  "VPO BALGARGHAN, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "VPO BALGARGHAN, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "VPO BALGARGHAN"
-  },
   "VPO DADU PUR, Karnal, Haryana, India_google": {
     "lat": 29.6707011,
     "lon": 76.8936942,
@@ -2062,14 +1734,6 @@
     "matched_query": "No 11 Gudha Indri Karnal, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "No 11 Gudha Indri Karnal"
-  },
-  "YNR, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "YNR, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "YNR"
   },
   "bhani khurd karnal, Karnal, Haryana, India_google": {
     "lat": 29.7443593,
@@ -2135,22 +1799,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "4 garua Deogana"
   },
-  "अग्रवाल महोल्ला, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "अग्रवाल महोल्ला, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "अग्रवाल महोल्ला"
-  },
-  "अन्शल सिटी, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "अन्शल सिटी, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "अन्शल सिटी"
-  },
   "अमृतपुर कला, Karnal, Haryana, India_google": {
     "lat": 29.6863071,
     "lon": 76.9902582,
@@ -2159,14 +1807,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "अमृतपुर कला"
   },
-  "अमृतपुर कलां, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "अमृतपुर कलां, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "अमृतपुर कलां"
-  },
   "अमृतपुर खुर्द, Karnal, Haryana, India_google": {
     "lat": 29.5371324,
     "lon": 76.5163061,
@@ -2174,30 +1814,6 @@
     "matched_query": "अमृतपुर खुर्द, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "अमृतपुर खुर्द"
-  },
-  "अराईपुरा, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "अराईपुरा, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "अराईपुरा"
-  },
-  "अशोक कालोनी वार्ड न016, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "अशोक कालोनी वार्ड न016, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "अशोक कालोनी वार्ड न016"
-  },
-  "अशोक नगर गली नं0 2 करनाल, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "अशोक नगर गली नं0 2 करनाल, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "अशोक नगर गली नं0 2 करनाल"
   },
   "अशोका कालोनी घरौंडा, Karnal, Haryana, India_google": {
     "lat": 29.5886729,
@@ -2239,14 +1855,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "इस्लामनगर"
   },
-  "ईस्लामनगर, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "ईस्लामनगर, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "ईस्लामनगर"
-  },
   "उपली, Karnal, Haryana, India_google": {
     "lat": 29.5660524,
     "lon": 76.94990279999999,
@@ -2263,14 +1871,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "कम्बोपुरा"
   },
-  "करनाल, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "करनाल, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "करनाल"
-  },
   "कर्ण गेट करनाल, Karnal, Haryana, India_google": {
     "lat": 29.6934525,
     "lon": 76.9912956,
@@ -2278,14 +1878,6 @@
     "matched_query": "कर्ण गेट करनाल, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "कर्ण गेट करनाल"
-  },
-  "कारसा, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "कारसा, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "कारसा"
   },
   "कुंजपुरा, Karnal, Haryana, India_google": {
     "lat": 29.7168223,
@@ -2319,14 +1911,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "कोयर"
   },
-  "कोहण्ड, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "कोहण्ड, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "कोहण्ड"
-  },
   "कौलखेड़ा असंध, Karnal, Haryana, India_google": {
     "lat": 29.5201121,
     "lon": 76.6141754,
@@ -2359,14 +1943,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "खेड़ी सरफली असंध"
   },
-  "खेडी मान सिहँ, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "खेडी मान सिहँ, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "खेडी मान सिहँ"
-  },
   "गढपुर खालसा, Karnal, Haryana, India_google": {
     "lat": 29.8509408,
     "lon": 77.0967357,
@@ -2374,30 +1950,6 @@
     "matched_query": "गढपुर खालसा, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "गढपुर खालसा"
-  },
-  "गढी जाटान, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "गढी जाटान, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "गढी जाटान"
-  },
-  "गढी भरल, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "गढी भरल, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "गढी भरल"
-  },
-  "गढीभरल, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "गढीभरल, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "गढीभरल"
   },
   "गली न0 03 फ्रुट मार्किट घरौंडा, Karnal, Haryana, India_google": {
     "lat": 29.5397333,
@@ -2423,30 +1975,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "गाँव दुपेडी करनाल"
   },
-  "गाँव सालवन करनाल, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "गाँव सालवन करनाल, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "गाँव सालवन करनाल"
-  },
-  "गांगर, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "गांगर, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "गांगर"
-  },
-  "सालवन करनाल, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "सालवन करनाल, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "सालवन करनाल"
-  },
   "खेड़ी शर्फअली असंध, Karnal, Haryana, India_google": {
     "lat": 29.5201121,
     "lon": 76.6141754,
@@ -2471,14 +1999,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "गावँ राहड़ा असंध"
   },
-  "गावँ रिटोली जीदं, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "गावँ रिटोली जीदं, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "गावँ रिटोली जीदं"
-  },
   "गुढा ईन्द्री, Karnal, Haryana, India_google": {
     "lat": 29.4990199,
     "lon": 76.9516781,
@@ -2486,14 +2006,6 @@
     "matched_query": "गुढा ईन्द्री, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "गुढा ईन्द्री"
-  },
-  "गुमटो, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "गुमटो, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "गुमटो"
   },
   "गुरुनानक पुरा करनाल, Karnal, Haryana, India_google": {
     "lat": 29.6864336,
@@ -2510,14 +2022,6 @@
     "matched_query": "गुरुनानक पुरा कालोनी, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "गुरुनानक पुरा कालोनी"
-  },
-  "गुरुनानकपुरा, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "गुरुनानकपुरा, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "गुरुनानकपुरा"
   },
   "गुलाब कॉलोनी तरावडी, Karnal, Haryana, India_google": {
     "lat": 29.7979879,
@@ -2543,22 +2047,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "घऱौंडा"
   },
-  "घीड, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "घीड, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "घीड"
-  },
-  "घोगडीपुर, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "घोगडीपुर, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "घोगडीपुर"
-  },
   "चन्दनखेडा तरावडी, Karnal, Haryana, India_google": {
     "lat": 29.7999607,
     "lon": 76.9334186,
@@ -2574,30 +2062,6 @@
     "matched_query": "चमारखेडा बुडनपुर, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "चमारखेडा बुडनपुर"
-  },
-  "चांद सराये धोबी घाट करनाल, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "चांद सराये धोबी घाट करनाल, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "चांद सराये धोबी घाट करनाल"
-  },
-  "चांद सराये मंगल कालोनी, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "चांद सराये मंगल कालोनी, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "चांद सराये मंगल कालोनी"
-  },
-  "चांदसमद, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "चांदसमद, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "चांदसमद"
   },
   "चोचड़ा असध, Karnal, Haryana, India_google": {
     "lat": 29.5201121,
@@ -2623,14 +2087,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "चोरपुरा"
   },
-  "छपरियों, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "छपरियों, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "छपरियों"
-  },
   "जटपुरा, Karnal, Haryana, India_google": {
     "lat": 29.7587896,
     "lon": 76.8994781,
@@ -2638,14 +2094,6 @@
     "matched_query": "जटपुरा, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "जटपुरा"
-  },
-  "जडौली, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "जडौली, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "जडौली"
   },
   "जनकपुरी, Karnal, Haryana, India_google": {
     "lat": 29.6827826,
@@ -2671,14 +2119,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "जभाला असध"
   },
-  "जलमाना, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "जलमाना, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "जलमाना"
-  },
   "जुंडला गेट लाड़ो बगड़ी करनाल, Karnal, Haryana, India_google": {
     "lat": 29.6509413,
     "lon": 76.8735374,
@@ -2686,14 +2126,6 @@
     "matched_query": "जुंडला गेट लाड़ो बगड़ी करनाल, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "जुंडला गेट लाड़ो बगड़ी करनाल"
-  },
-  "जैल सिंह कालोनी, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "जैल सिंह कालोनी, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "जैल सिंह कालोनी"
   },
   "जैल सिंह कालोनी घरौंडा, Karnal, Haryana, India_google": {
     "lat": 29.5329386,
@@ -2703,22 +2135,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "जैल सिंह कालोनी घरौंडा"
   },
-  "जैल सिंह कालोनी वार्ड न 2, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "जैल सिंह कालोनी वार्ड न 2, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "जैल सिंह कालोनी वार्ड न 2"
-  },
-  "जोगियो वाला महोल्ला, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "जोगियो वाला महोल्ला, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "जोगियो वाला महोल्ला"
-  },
   "जोहड माजरा, Karnal, Haryana, India_google": {
     "lat": 29.5245151,
     "lon": 76.8462995,
@@ -2727,14 +2143,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "जोहड माजरा"
   },
-  "झिंझाडी, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "झिंझाडी, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "झिंझाडी"
-  },
   "झिलमील ढाबा, Karnal, Haryana, India_google": {
     "lat": 27.5851034,
     "lon": 74.7746684,
@@ -2742,14 +2150,6 @@
     "matched_query": "झिलमील ढाबा, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "झिलमील ढाबा"
-  },
-  "झीवरहेडी, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "झीवरहेडी, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "झीवरहेडी"
   },
   "डेरा शेरु वाला असंध, Karnal, Haryana, India_google": {
     "lat": 29.5201121,
@@ -2767,22 +2167,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "डेरा हलवाना"
   },
-  "तखाणा, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "तखाणा, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "तखाणा"
-  },
-  "तरावङी, करनाल।, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "तरावङी, करनाल।, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "तरावङी, करनाल।"
-  },
   "थल, Karnal, Haryana, India_google": {
     "lat": 29.5234586,
     "lon": 76.5285913,
@@ -2790,14 +2174,6 @@
     "matched_query": "थल, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "थल"
-  },
-  "दनोली, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "दनोली, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "दनोली"
   },
   "दयालपुरा गेट करनाल, Karnal, Haryana, India_google": {
     "lat": 29.6934525,
@@ -2815,14 +2191,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "दादुपुर खुर्द"
   },
-  "दिल्ली, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "दिल्ली, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "दिल्ली"
-  },
   "दुर्गा कलोनी, Karnal, Haryana, India_google": {
     "lat": 29.9701536,
     "lon": 76.8234033,
@@ -2831,22 +2199,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "दुर्गा कलोनी"
   },
-  "देवीपुर, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "देवीपुर, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "देवीपुर"
-  },
-  "धक्का बस्ती, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "धक्का बस्ती, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "धक्का बस्ती"
-  },
   "नडाना कलोनी, Karnal, Haryana, India_google": {
     "lat": 29.7706125,
     "lon": 76.9024219,
@@ -2854,22 +2206,6 @@
     "matched_query": "नडाना कलोनी, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "नडाना कलोनी"
-  },
-  "नरुखेङी, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "नरुखेङी, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "नरुखेङी"
-  },
-  "नरुखेडी, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "नरुखेडी, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "नरुखेडी"
   },
   "नौरता, Karnal, Haryana, India_google": {
     "lat": 29.8477921,
@@ -2886,22 +2222,6 @@
     "matched_query": "न्यु शाम नगर करनाल, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "न्यु शाम नगर करनाल"
-  },
-  "पनौडी, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "पनौडी, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "पनौडी"
-  },
-  "पलेडी पानीपत, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "पलेडी पानीपत, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "पलेडी पानीपत"
   },
   "पस्ताना, Karnal, Haryana, India_google": {
     "lat": 29.8625388,
@@ -2934,30 +2254,6 @@
     "matched_query": "फुट्टी तरावडी, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "फुट्टी तरावडी"
-  },
-  "फुसगढ, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "फुसगढ, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "फुसगढ"
-  },
-  "बकरवाला युमनानगर, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "बकरवाला युमनानगर, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "बकरवाला युमनानगर"
-  },
-  "बजीदा, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "बजीदा, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "बजीदा"
   },
   "बजीदा जाटान, Karnal, Haryana, India_google": {
     "lat": 29.6389674,
@@ -3007,14 +2303,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "बीजना"
   },
-  "बीर नरैना करनाल, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "बीर नरैना करनाल, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "बीर नरैना करनाल"
-  },
   "बुडनपुर चमारखेडा, Karnal, Haryana, India_google": {
     "lat": 29.7294016,
     "lon": 76.9326167,
@@ -3055,14 +2343,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "ब्रहमनगर हांसी रोड"
   },
-  "भादसौ, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "भादसौ, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "भादसौ"
-  },
   "भाव नगर गुजरात हाल घरौंडा, Karnal, Haryana, India_google": {
     "lat": 29.5397333,
     "lon": 76.9731017,
@@ -3070,14 +2350,6 @@
     "matched_query": "भाव नगर गुजरात हाल घरौंडा, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "भाव नगर गुजरात हाल घरौंडा"
-  },
-  "भीम नगर, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "भीम नगर, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "भीम नगर"
   },
   "भूसली, Karnal, Haryana, India_google": {
     "lat": 29.6119368,
@@ -3095,14 +2367,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "भैनी खुर्द तरावडी"
   },
-  "म0न019 डिफेंस कालोनी, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "म0न019 डिफेंस कालोनी, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "म0न019 डिफेंस कालोनी"
-  },
   "मंगल कालोनी पार्ट-2, Karnal, Haryana, India_google": {
     "lat": 29.6660188,
     "lon": 76.9761473,
@@ -3110,14 +2374,6 @@
     "matched_query": "मंगल कालोनी पार्ट-2, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "मंगल कालोनी पार्ट-2"
-  },
-  "मकान न0 937 चांद सराय जुण्डसा गेट, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "मकान न0 937 चांद सराय जुण्डसा गेट, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "मकान न0 937 चांद सराय जुण्डसा गेट"
   },
   "मधुबन करनाल, Karnal, Haryana, India_google": {
     "lat": 29.6144744,
@@ -3135,38 +2391,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "मलिकपुर"
   },
-  "माण्डी, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "माण्डी, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "माण्डी"
-  },
-  "मान कालोनी करनाल, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "मान कालोनी करनाल, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "मान कालोनी करनाल"
-  },
-  "मीनाप रोङ करनाल, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "मीनाप रोङ करनाल, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "मीनाप रोङ करनाल"
-  },
-  "मुण्डोगढी, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "मुण्डोगढी, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "मुण्डोगढी"
-  },
   "रामनगर, Karnal, Haryana, India_google": {
     "lat": 29.3928258,
     "lon": 76.9953063,
@@ -3174,14 +2398,6 @@
     "matched_query": "रामनगर, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "रामनगर"
-  },
-  "रायसन करनाल, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "रायसन करनाल, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "रायसन करनाल"
   },
   "राहड़ा, Karnal, Haryana, India_google": {
     "lat": 29.601645,
@@ -3191,14 +2407,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "राहड़ा"
   },
-  "लबकरी, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "लबकरी, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "लबकरी"
-  },
   "लालुपुरा, Karnal, Haryana, India_google": {
     "lat": 29.5496572,
     "lon": 77.01556630000002,
@@ -3206,22 +2414,6 @@
     "matched_query": "लालुपुरा, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "लालुपुरा"
-  },
-  "वकिलपुरा, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "वकिलपुरा, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "वकिलपुरा"
-  },
-  "वजीदपुर, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "वजीदपुर, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "वजीदपुर"
   },
   "8 असध, Karnal, Haryana, India_google": {
     "lat": 29.5233226,
@@ -3239,14 +2431,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "न 06 इन्द्री"
   },
-  "न 2 जैल सिंह कालोनी, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "न 2 जैल सिंह कालोनी, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "न 2 जैल सिंह कालोनी"
-  },
   "न0 02 जैल सिंह कालोनी घरौंडा, Karnal, Haryana, India_google": {
     "lat": 29.53647759999999,
     "lon": 76.97237609999999,
@@ -3262,14 +2446,6 @@
     "matched_query": "न0 14 तरावडी, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
     "cleaned_address": "न0 14 तरावडी"
-  },
-  "न010 बहादुर अली महोल्ला, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "न010 बहादुर अली महोल्ला, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "न010 बहादुर अली महोल्ला"
   },
   "विकास कालोनी घरौंडा, Karnal, Haryana, India_google": {
     "lat": 29.54048599999999,
@@ -3383,14 +2559,6 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "सुबरी"
   },
-  "सै14 करनाल, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
-    "status": "success",
-    "matched_query": "सै14 करनाल, Karnal, Haryana, India",
-    "matched_pass": "google_pass_1",
-    "cleaned_address": "सै14 करनाल"
-  },
   "सैक्टर 13 करनाल, Karnal, Haryana, India_google": {
     "lat": 29.6696017,
     "lon": 77.0169617,
@@ -3423,12 +2591,748 @@
     "matched_pass": "google_pass_1",
     "cleaned_address": "हाउसिंग बोर्ड कार्यालय सै-4"
   },
-  "हाल निवासी, Karnal, Haryana, India_google": {
-    "lat": 29.6856929,
-    "lon": 76.9904825,
+  "385/14 KARNAL, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "385/14 KARNAL"
+  },
+  "AUGAND, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "AUGAND"
+  },
+  "BASU GATI, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "BASU GATI"
+  },
+  "BOHLAKHALSA, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "BOHLAKHALSA"
+  },
+  "BRAS, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "BRAS"
+  },
+  "BRASS, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "BRASS"
+  },
+  "BY MAIL, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "BY MAIL"
+  },
+  "DAVTHARA UP, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "DAVTHARA UP"
+  },
+  "DODVA, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "DODVA"
+  },
+  "KARNAL, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "KARNAL"
+  },
+  "MANAS VIHAR, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "MANAS VIHAR"
+  },
+  "NAGLA MEGA, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "NAGLA MEGA"
+  },
+  "PADHNA, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "PADHNA"
+  },
+  "PAYONTA, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "PAYONTA"
+  },
+  "PDANA, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "PDANA"
+  },
+  "PPT, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "PPT"
+  },
+  "SAGOI, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "SAGOI"
+  },
+  "SAHNPUR, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "SAHNPUR"
+  },
+  "SALARPUR ROAD, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "SALARPUR ROAD"
+  },
+  "SUBAHS COLONY, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "SUBAHS COLONY"
+  },
+  "THAKHNA, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "THAKHNA"
+  },
+  "TWR, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "TWR"
+  },
+  "bal rangran, Karnal, Haryana, India_google": {
+    "lat": 29.5506468,
+    "lon": 76.8101038,
     "status": "success",
-    "matched_query": "हाल निवासी, Karnal, Haryana, India",
+    "matched_query": "bal rangran, Karnal, Haryana, India",
     "matched_pass": "google_pass_1",
-    "cleaned_address": "हाल निवासी"
+    "cleaned_address": "bal rangran"
+  },
+  "DADU PUR, Karnal, Haryana, India_google": {
+    "lat": 29.76635379999999,
+    "lon": 76.9734271,
+    "status": "success",
+    "matched_query": "DADU PUR, Karnal, Haryana, India",
+    "matched_pass": "google_pass_1",
+    "cleaned_address": "DADU PUR"
+  },
+  "11 Gudha Indri Karnal, Karnal, Haryana, India_google": {
+    "lat": 29.8766944,
+    "lon": 77.0503611,
+    "status": "success",
+    "matched_query": "11 Gudha Indri Karnal, Karnal, Haryana, India",
+    "matched_pass": "google_pass_1",
+    "cleaned_address": "11 Gudha Indri Karnal"
+  },
+  "YNR, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "YNR"
+  },
+  "अग्रवाल महोल्ला, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "अग्रवाल महोल्ला"
+  },
+  "अन्शल सिटी, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "अन्शल सिटी"
+  },
+  "अमृतपुर कलां, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "अमृतपुर कलां"
+  },
+  "अराईपुरा, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "अराईपुरा"
+  },
+  "अशोक कालोनी 16, Karnal, Haryana, India_google": {
+    "lat": 29.6913835,
+    "lon": 77.0120044,
+    "status": "success",
+    "matched_query": "अशोक कालोनी 16, Karnal, Haryana, India",
+    "matched_pass": "google_pass_1",
+    "cleaned_address": "अशोक कालोनी 16"
+  },
+  "अशोक नगर गली नं0 2 करनाल, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "अशोक नगर गली नं0 2 करनाल"
+  },
+  "ईस्लामनगर, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "ईस्लामनगर"
+  },
+  "करनाल, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "करनाल"
+  },
+  "कारसा, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "कारसा"
+  },
+  "कोहण्ड, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "कोहण्ड"
+  },
+  "खेडी मान सिहँ, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "खेडी मान सिहँ"
+  },
+  "गढी जाटान, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "गढी जाटान"
+  },
+  "गढी भरल, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "गढी भरल"
+  },
+  "गढीभरल, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "गढीभरल"
+  },
+  "दुपेडी करनाल, Karnal, Haryana, India_google": {
+    "lat": 29.5095611,
+    "lon": 76.65715399999999,
+    "status": "success",
+    "matched_query": "दुपेडी करनाल, Karnal, Haryana, India",
+    "matched_pass": "google_pass_1",
+    "cleaned_address": "दुपेडी करनाल"
+  },
+  "सालवन करनाल, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "सालवन करनाल"
+  },
+  "गांगर, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "गांगर"
+  },
+  "गावँ रिटोली जीदं, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "गावँ रिटोली जीदं"
+  },
+  "गुमटो, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "गुमटो"
+  },
+  "गुरुनानकपुरा, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "गुरुनानकपुरा"
+  },
+  "घीड, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "घीड"
+  },
+  "घोगडीपुर, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "घोगडीपुर"
+  },
+  "चांद सराये धोबी घाट करनाल, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "चांद सराये धोबी घाट करनाल"
+  },
+  "चांद सराये मंगल कालोनी, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "चांद सराये मंगल कालोनी"
+  },
+  "चांदसमद, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "चांदसमद"
+  },
+  "छपरियों, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "छपरियों"
+  },
+  "जडौली, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "जडौली"
+  },
+  "जलमाना, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "जलमाना"
+  },
+  "जैल सिंह कालोनी, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "जैल सिंह कालोनी"
+  },
+  "जैल सिंह कालोनी वार्ड न 2, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "जैल सिंह कालोनी वार्ड न 2"
+  },
+  "जोगियो वाला महोल्ला, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "जोगियो वाला महोल्ला"
+  },
+  "झिंझाडी, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "झिंझाडी"
+  },
+  "झीवरहेडी, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "झीवरहेडी"
+  },
+  "तखाणा, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "तखाणा"
+  },
+  "तरावङी, करनाल।, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "तरावङी, करनाल।"
+  },
+  "दनोली, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "दनोली"
+  },
+  "दिल्ली, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "दिल्ली"
+  },
+  "देवीपुर, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "देवीपुर"
+  },
+  "धक्का बस्ती, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "धक्का बस्ती"
+  },
+  "नरुखेङी, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "नरुखेङी"
+  },
+  "नरुखेडी, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "नरुखेडी"
+  },
+  "पनौडी, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "पनौडी"
+  },
+  "पलेडी पानीपत, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "पलेडी पानीपत"
+  },
+  "फुसगढ, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "फुसगढ"
+  },
+  "बकरवाला युमनानगर, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "बकरवाला युमनानगर"
+  },
+  "बजीदा, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "बजीदा"
+  },
+  "बीर नरैना करनाल, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "बीर नरैना करनाल"
+  },
+  "भादसौ, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "भादसौ"
+  },
+  "भीम नगर, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "भीम नगर"
+  },
+  "म0न019 डिफेंस कालोनी, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "म0न019 डिफेंस कालोनी"
+  },
+  "मकान न0 937 चांद सराय जुण्डसा गेट, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "मकान न0 937 चांद सराय जुण्डसा गेट"
+  },
+  "माण्डी, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "माण्डी"
+  },
+  "मान कालोनी करनाल, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "मान कालोनी करनाल"
+  },
+  "मीनाप रोङ करनाल, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "मीनाप रोङ करनाल"
+  },
+  "मुण्डोगढी, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "मुण्डोगढी"
+  },
+  "रायसन करनाल, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "रायसन करनाल"
+  },
+  "लबकरी, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "लबकरी"
+  },
+  "वकिलपुरा, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "वकिलपुरा"
+  },
+  "वजीदपुर, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "वजीदपुर"
+  },
+  "न 2 जैल सिंह कालोनी, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "न 2 जैल सिंह कालोनी"
+  },
+  "02 जैल सिंह कालोनी घरौंडा, Karnal, Haryana, India_google": {
+    "lat": 29.5397333,
+    "lon": 76.9731017,
+    "status": "success",
+    "matched_query": "02 जैल सिंह कालोनी घरौंडा, Karnal, Haryana, India",
+    "matched_pass": "google_pass_1",
+    "cleaned_address": "02 जैल सिंह कालोनी घरौंडा"
+  },
+  "14 तरावडी, Karnal, Haryana, India_google": {
+    "lat": 29.801305,
+    "lon": 76.9400749,
+    "status": "success",
+    "matched_query": "14 तरावडी, Karnal, Haryana, India",
+    "matched_pass": "google_pass_1",
+    "cleaned_address": "14 तरावडी"
+  },
+  "3 तरावडी, Karnal, Haryana, India_google": {
+    "lat": 29.7942151,
+    "lon": 76.91777739999999,
+    "status": "success",
+    "matched_query": "3 तरावडी, Karnal, Haryana, India",
+    "matched_pass": "google_pass_1",
+    "cleaned_address": "3 तरावडी"
+  },
+  "10 बहादुर अली महोल्ला, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "10 बहादुर अली महोल्ला"
+  },
+  "सै14 करनाल, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "सै14 करनाल"
+  },
+  "सौकडा, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "सौकडा"
+  },
+  "हाल, Karnal, Haryana, India_google": {
+    "lat": null,
+    "lon": null,
+    "status": "no_result",
+    "matched_query": "",
+    "matched_pass": "",
+    "cleaned_address": "हाल"
   }
 }

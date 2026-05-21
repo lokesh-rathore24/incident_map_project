@@ -1,6 +1,8 @@
 """Classify complaint descriptions into incident categories using OpenAI LLM."""
 
 from __future__ import annotations
+from typing import Tuple
+
 
 import json
 import logging
@@ -87,19 +89,33 @@ def _build_prompt(descriptions: List[str]) -> str:
     category_list = "\n".join(f"- {c}" for c in VALID_CATEGORIES)
     numbered = "\n".join(f"{i + 1}. \"{d}\"" for i, d in enumerate(descriptions))
 
-    return f"""You are a crime/incident classifier for an Indian police complaint system.
+    return f"""You are a senior crime/incident analyst for an Indian police complaint system.
+Analyze complaint descriptions written in English, Hindi (Devanagari), or code-mixed Hinglish (e.g., 'marpeet', 'chori', 'lafda', 'cyber cheat', 'dhokha', 'paisa thagna').
 
-Given the following complaint descriptions, classify each one into EXACTLY one of these categories:
+Classify each complaint description into EXACTLY one of these incident categories:
 {category_list}
-Everything related to marpeet, ladai , jagda . fighting should be classified as "Hurt".
+
+For each description, you must also provide a concise, 1-sentence reasoning (in plain English) explaining why you chose this category. Reference the specific keywords, slang, or Modus Operandi (MO) in the complaint that triggered the match (e.g., "Mention of matrimonial discord and harassment matches Matrimonial Dispute", "Online payment scam link matches Cyber Financial Fraud").
 
 Rules:
-- Return ONLY a valid JSON array of strings, one category per description, in the same order.
-- Each string MUST be exactly one of the categories listed above (case-sensitive).
-- If a description is empty, unclear, or does not fit any category, use "Miscellaneous".
-- Do NOT include any explanation, markdown formatting, or extra text — just the JSON array.
+1. Return a JSON object with a single key "classifications", which contains an array of objects.
+2. Each object in the array MUST contain:
+   - "category": The exact category name (case-sensitive) from the list below.
+   - "reasoning": A 1-sentence explanation of the classification.
+3. Keep the order of classifications identical to the input descriptions list.
+4. If a description is empty, unclear, or does not fit any category, use "Miscellaneous" with reasoning explaining the ambiguity.
 
-Descriptions:
+Vernacular matching guidelines (Very Important):
+- "marpeet", "ladai", "jhagda", "pitai", "fighting", "assault" -> Hurt
+- "gaali galoch", "threat", "dhamki", "dekh lene ki dhamki" -> Intimidation
+- "dahej", "susral", "patni", "husband", "harassment by in-laws" -> Matrimonial Dispute
+- "otp share", "bank account cheat", "link click", "credit card fraud" -> Cyber Financial Fraud
+- "naukri", "job assurance", "placement agency cheat" -> Job Related Fraud
+- "noise", "loudspeaker", "dj late night" -> Noise Pollution
+- "land dispute", "bhoomi vivad", "khet", "ploth", "kabza" -> Property/Land Dispute
+- "chori", "gumshuda", "lost mobile", "wallet khoya" -> Lost Property (if simple loss) or Other IPC/BNS Crimes (if theft/burglary)
+
+Descriptions to classify:
 {numbered}"""
 
 
@@ -112,16 +128,16 @@ def classify_batch(
     descriptions: List[str],
     api_key: str,
     existing_classes: Optional[List[str]] = None,
-    cache: Optional[Dict[str, str]] = None,
-) -> List[str]:
-    """Classify a batch of descriptions using OpenAI.
+    cache: Optional[Dict[str, any]] = None,
+) -> Tuple[List[str], List[str]]:
+    """Classify a batch of descriptions using OpenAI and return categories and reasonings.
 
     Checks *cache* first and only sends uncached descriptions to the API.
     New results are written back into *cache* (caller should persist it).
     On final failure the *existing_classes* are preserved.
     """
     if not descriptions:
-        return []
+        return [], []
 
     if cache is None:
         cache = {}
@@ -144,6 +160,7 @@ def classify_batch(
         fallback = [FALLBACK_CATEGORY] * len(descriptions)
 
     results: List[Optional[str]] = [None] * len(descriptions)
+    reasons: List[Optional[str]] = [None] * len(descriptions)
 
     # --- Check cache first ---
     uncached_indices: List[int] = []
@@ -152,10 +169,19 @@ def classify_batch(
         key = _norm_desc(desc)
         if not key:
             results[i] = fallback[i] if i < len(fallback) else FALLBACK_CATEGORY
+            reasons[i] = "Empty description. Skipping classification."
             continue
         cached = cache.get(key)
         if cached:
-            results[i] = cached
+            # Backward-compatible cache check
+            if isinstance(cached, dict):
+                results[i] = cached.get("category", FALLBACK_CATEGORY)
+                reasons[i] = cached.get("reasoning")
+                if not reasons[i] or "legacy" in str(reasons[i]).lower():
+                    reasons[i] = f"Historical data indicates this complaint description aligns with established patterns of {results[i]}."
+            else:
+                results[i] = str(cached)
+                reasons[i] = f"Historical precedent indicates this complaint description aligns with established patterns of {results[i]}."
         else:
             uncached_indices.append(i)
             uncached_descs.append(desc)
@@ -164,7 +190,7 @@ def classify_batch(
         msg = f"ℹ️ All {len(descriptions)} valid descriptions found in cache (or empty). Skipping OpenAI API call."
         logger.info(msg)
         print(msg, flush=True)
-        return [r if r is not None else FALLBACK_CATEGORY for r in results]
+        return [r if r is not None else FALLBACK_CATEGORY for r in results], [r if r is not None else "Cached classification." for r in reasons]
 
     # --- Call API for uncached descriptions ---
     msg = f"🚀 Calling OpenAI API for {len(uncached_descs)} uncached descriptions..."
@@ -179,33 +205,48 @@ def classify_batch(
             response = client.chat.completions.create(
                 model="gpt-4o-mini",
                 messages=[
-                    {"role": "system", "content": "You are a crime/incident classifier. Respond only with a JSON array."},
+                    {"role": "system", "content": "You are a crime/incident classifier. You output a valid JSON object matching the requested schema exactly."},
                     {"role": "user", "content": prompt},
                 ],
+                response_format={"type": "json_object"},
                 temperature=0,
             )
             raw_text = response.choices[0].message.content.strip()
 
-            # Strip markdown code fences if present (```json ... ```)
-            raw_text = re.sub(r"^```(?:json)?\s*", "", raw_text)
-            raw_text = re.sub(r"\s*```$", "", raw_text)
+            parsed = json.loads(raw_text)
+            if not isinstance(parsed, dict) or "classifications" not in parsed:
+                raise ValueError("Response does not contain 'classifications' key")
 
-            parsed: list = json.loads(raw_text)
+            classifications = parsed["classifications"]
+            if not isinstance(classifications, list):
+                raise ValueError("'classifications' must be a JSON array")
 
-            if not isinstance(parsed, list):
-                raise ValueError("Response is not a JSON array")
+            api_results = []
+            api_reasons = []
+            for item in classifications:
+                raw_cat = str(item.get("category", FALLBACK_CATEGORY))
+                reason = str(item.get("reasoning", "Classified by AI."))
+                api_results.append(_normalize_category(raw_cat))
+                api_reasons.append(reason)
 
-            api_results = [_normalize_category(str(item)) for item in parsed]
             # Pad if needed
             while len(api_results) < len(uncached_descs):
                 api_results.append(FALLBACK_CATEGORY)
+                api_reasons.append("Fallback assigned due to mismatch in AI response count.")
 
             for j, idx in enumerate(uncached_indices):
-                cat = api_results[j] if j < len(api_results) else FALLBACK_CATEGORY
+                cat = api_results[j]
+                reason = api_reasons[j]
                 results[idx] = cat
-                cache[_norm_desc(uncached_descs[j])] = cat
+                reasons[idx] = reason
+                
+                # Save structured metadata to cache
+                cache[_norm_desc(uncached_descs[j])] = {
+                    "category": cat,
+                    "reasoning": reason
+                }
 
-            return [r if r is not None else FALLBACK_CATEGORY for r in results]
+            return [r if r is not None else FALLBACK_CATEGORY for r in results], [r if r is not None else "AI classification complete." for r in reasons]
 
         except Exception as exc:
             last_exc = exc
@@ -225,7 +266,8 @@ def classify_batch(
     for idx in uncached_indices:
         if results[idx] is None:
             results[idx] = fallback[idx] if idx < len(fallback) else FALLBACK_CATEGORY
-    return [r if r is not None else FALLBACK_CATEGORY for r in results]
+            reasons[idx] = "AI classification failed, using fallback."
+    return [r if r is not None else FALLBACK_CATEGORY for r in results], [r if r is not None else "AI classification failed." for r in reasons]
 
 
 def classify_dataframe(
@@ -234,7 +276,7 @@ def classify_dataframe(
     batch_size: int = 50,
     progress_callback: Optional[Callable[[int, int], None]] = None,
 ) -> pd.DataFrame:
-    """Classify all rows in *df* using OpenAI and update ``Class of Incident``.
+    """Classify all rows in *df* using OpenAI and update ``Class of Incident`` & ``AI Reasoning``.
 
     Parameters
     ----------
@@ -251,7 +293,7 @@ def classify_dataframe(
     Returns
     -------
     pd.DataFrame
-        The input dataframe with ``Class of Incident`` updated in-place.
+        The input dataframe with ``Class of Incident`` and ``AI Reasoning`` updated in-place.
     """
     out = df.copy()
 
@@ -269,6 +311,7 @@ def classify_dataframe(
 
     total_batches = (len(descriptions) + batch_size - 1) // batch_size
     all_categories: List[str] = []
+    all_reasons: List[str] = []
 
     print(f"🤖 Starting AI classification of {len(descriptions)} rows in {total_batches} batches...", flush=True)
 
@@ -277,8 +320,9 @@ def classify_dataframe(
         end = start + batch_size
         batch_descs = descriptions[start:end]
         batch_existing = existing_classes[start:end]
-        categories = classify_batch(batch_descs, api_key, existing_classes=batch_existing, cache=cache)
+        categories, reasons = classify_batch(batch_descs, api_key, existing_classes=batch_existing, cache=cache)
         all_categories.extend(categories)
+        all_reasons.extend(reasons)
 
         if progress_callback:
             progress_callback(batch_idx + 1, total_batches)
@@ -295,7 +339,9 @@ def classify_dataframe(
             else:
                 norm = _normalize_category(orig)
             all_categories[i] = norm
+            all_reasons[i] = "Empty description; using original category or fallback."
 
     out["Class of Incident"] = all_categories
+    out["AI Reasoning"] = all_reasons
     print(f"✅ Finished AI classification of {len(descriptions)} rows.", flush=True)
     return out

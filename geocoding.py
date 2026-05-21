@@ -26,6 +26,12 @@ TOKEN_ALIASES = {
     "taraori": "taraori",
     "nilokhri": "nilokheri",
     "nilokhedi": "nilokheri",
+    "balgarghan": "bal rangran",
+    "balgarhan": "bal rangran",
+    "balgarkhan": "bal rangran",
+    "बालगाढ़ान": "बाल रांगड़ान",
+    "बालगढ़ान": "बाल रांगड़ान",
+    "बालरांगड़ान": "बाल रांगड़ान",
 }
 
 
@@ -63,16 +69,44 @@ def clean_location_text(address: str) -> str:
     cleaned = " ".join(str(address).strip().split())
     if not cleaned:
         return ""
+        
+    # 1. Strip relationship noise (English, Hinglish and Devanagari Hindi)
+    cleaned = re.sub(
+        r"(?i)\b(s/o|w/o|d/o|h/o|c/o|co|so|wo|do|ho|putra|patni|putri|pita|pati)\b\s+[a-zA-Z\s\.]+",
+        " ",
+        cleaned
+    )
+    cleaned = re.sub(
+        r"(सुपुत्र|पुत्र|सुपुत्री|पुत्री|पत्नी|पति|पिता|माता)\s+[\u0900-\u097F\s\.]+",
+        " ",
+        cleaned
+    )
+    
+    # 2. Strip common leading prefixes (English, Hinglish and Devanagari)
+    cleaned = re.sub(
+        r"(?i)\b(vpo|v\.p\.o\.|v\.p\.o|village & post office|gaon|vill|village|ward no|gali no)\b",
+        " ",
+        cleaned
+    )
+    cleaned = re.sub(
+        r"(वी\.पी\.ओ\.|वीपीओ|ग्राम|गाँव|गांव|वार्ड नं\.|वार्ड न0|गली नं\.|निवासी|वासी)",
+        " ",
+        cleaned
+    )
+    
     cleaned = re.sub(r"[|;]+", " ", cleaned)
     cleaned = re.sub(r"\s+", " ", cleaned).strip(" ,.-")
+    
     tokens = cleaned.split(" ")
     if tokens and tokens[0].lower() in LOCATION_PREFIXES:
         tokens = tokens[1:]
+        
     normalized_tokens = []
     for token in tokens:
         key = token.lower()
         normalized_tokens.append(TOKEN_ALIASES.get(key, token))
-    return " ".join(normalized_tokens).strip()
+        
+    return " ".join(normalized_tokens).strip(" ,.-")
 
 
 def load_cache(cache_path: Path = CACHE_PATH) -> Dict[str, Dict[str, object]]:
@@ -150,6 +184,20 @@ def geocode_address(
                     item = payload[0]
                     lat = float(item["lat"])
                     lon = float(item["lon"])
+                    
+                    # Centroid safeguard check (ignore generic Karnal district centroid)
+                    if abs(lat - 29.6856929) < 0.0001 and abs(lon - 76.9904825) < 0.0001:
+                        logger.info("FALLBACK_CENTROID_DETECTED %s query=%s lat=%s lon=%s", pass_name, normalized, lat, lon)
+                        return {
+                            "lat": None,
+                            "lon": None,
+                            "normalized": normalize_address(cleaned, district=district, state=state, country=country),
+                            "status": "fallback",
+                            "matched_query": normalized,
+                            "matched_pass": pass_name,
+                            "cleaned_address": cleaned,
+                        }
+                        
                     logger.info("SUCCESS %s query=%s lat=%s lon=%s", pass_name, normalized, lat, lon)
                     return {
                         "lat": lat,
@@ -216,6 +264,20 @@ def geocode_google_address(
             item = payload["results"][0]
             lat = item["geometry"]["location"]["lat"]
             lon = item["geometry"]["location"]["lng"]
+            
+            # Centroid safeguard check (ignore generic Karnal district centroid)
+            if abs(lat - 29.6856929) < 0.0001 and abs(lon - 76.9904825) < 0.0001:
+                logger.info("FALLBACK_CENTROID_DETECTED_GOOGLE query=%s lat=%s lon=%s", normalized, lat, lon)
+                return {
+                    "lat": None,
+                    "lon": None,
+                    "normalized": normalized,
+                    "status": "fallback",
+                    "matched_query": normalized,
+                    "matched_pass": "google_pass_1",
+                    "cleaned_address": cleaned,
+                }
+                
             logger.info("SUCCESS_GOOGLE query=%s lat=%s lon=%s", normalized, lat, lon)
             return {
                 "lat": lat,
