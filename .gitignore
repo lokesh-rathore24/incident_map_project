@@ -1,5 +1,6 @@
 .venv/
 .cursor/
+.devcontainer/
 .DS_Store
 
 venv

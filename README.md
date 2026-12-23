@@ -76,10 +76,6 @@ streamlit run app.py
 
 Open [http://localhost:8501](http://localhost:8501) in your browser.
 
-### Dev Container / GitHub Codespaces
-
-This repository includes a `.devcontainer/devcontainer.json` configuration (`Python 3.11` on Debian Bookworm) that installs `requirements.txt` and automatically starts Streamlit on port `8501`.
-
 ---
 
 ## Input Data Format (`.xlsx`)
@@ -141,9 +137,7 @@ incident_map_project/
 ├── geocoding.py                   # Address cleaning, Nominatim & Google geocoders, caching
 ├── police_icons/                  # Custom PNG marker icons for all 20 incident categories
 ├── requirements.txt               # Python dependencies
-├── geocode_cache.json             # Local cache of geocoded address lookups
-└── .devcontainer/
-    └── devcontainer.json          # Codespaces / VS Code Dev Container configuration
+└── geocode_cache.json             # Local cache of geocoded address lookups
 ```
 
 Generated at runtime (gitignored):
